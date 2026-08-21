@@ -1,0 +1,1475 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+
+header{
+    position: absolute;
+    width: 100%;
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 0 5%;
+    box-sizing: border-box;
+    color: #FF5B5B;
+    z-index: 9999999;
+}
+
+
+a{
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  font-size: 25px;
+    text-decoration: none;
+    color:#FF5B5B;
+    margin-bottom: 9px;
+}
+
+main{
+    overflow: hidden;
+}
+
+.accueil{
+    height: 100vh;
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    overflow: hidden;
+    position: relative;
+}
+
+.containerTxt_accueil{
+    width: 100%;
+    height: 50%;
+    padding: 0 5%;
+}
+
+.containerTxt_accueil p{
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 37px ;
+    line-height: 1.4;
+    text-align: center ;
+}
+
+.logo_Bird{
+    width: 209px;
+    position: absolute;
+    top: 31%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.svg_cocktails{
+    position: absolute;
+    transform: rotate(-6.39deg);
+    width: 50px;
+    left: 3%;
+    bottom: -7%;
+}
+
+.svg_homme{
+    position: absolute;
+    right: 7%;
+    top: 26%;
+    transform: rotate(20.05deg);
+    width: 50px;
+}
+
+.svg_culturel{
+    position: absolute;
+    left: 7%;
+    top: 26%;
+    transform: rotate(-15.93deg);
+    width: 50px;
+}
+
+.svg_marker{
+    position: absolute;
+    left: 47%;
+    top: -6%;
+    width: 50px;
+}
+
+.svg_burger{
+    position: absolute;
+    left: 5%;
+    top: 10%;
+    transform: rotate(-5.1deg);
+    width: 50px;
+}
+
+.svg_beer{
+    position: absolute;
+    right: 5%;
+    top: 4%;
+    transform: rotate(20.05deg);
+    width: 50px;
+}
+
+.svg_coin{
+    position: absolute;
+    right: 3%;
+    bottom: -7%;
+    width: 50px;
+}
+
+/********************** Questionnaire*/
+
+    .container_map{
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    #map{
+        width: 100%;
+        height: 100%;
+    }
+
+    .search-container {
+        display: none;
+    }
+
+    .mobile-search {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        border-radius: 40px;
+        border: 2px solid #CFC1C1;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 2000;
+        width: 341px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-barMobile{
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        color: black;
+        text-decoration: none;
+        background: none;
+        border: none;
+        display: flex;
+        gap: 10px;
+    }
+
+
+    .filter-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #f2f2f2;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        z-index: 3000;
+        overflow-y: auto;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .filter-panel.show {
+        display: flex;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 9px;
+        right: 5px;
+        background: white;
+        border: none;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+        cursor: pointer;
+        font-weight: 200;
+        font-family: "Manrope", sans-serif;
+        font-size: 25px;
+    }
+
+    // .filter-item {
+    //     width: 76%;
+    //     background: white;
+    //     border-radius: 40px;
+    //     padding: 15px 20px;
+    //     margin: 10px 0;
+    //     display: flex;
+    //     justify-content: space-between;
+    //     align-items: center;
+    //     height: 39px;
+    //     position: relative;
+        
+    // }
+
+    .filter-actions {
+        display: flex;
+        justify-content: space-between;
+        width: 84%;
+        margin-top: 10px;
+    }
+
+    .clear-btn {
+        border: 1px solid red;
+        color: black;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    .next-btn {
+        border: 1px solid #9acb58;
+        color: black;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+        /* ========================================
+    FILTRE
+    ======================================== */
+
+    .filter-item {
+        width: 77%;
+        height: 70px;
+        margin: 10px 0;
+        background: white;
+        border-radius: 40px;
+        position: relative;
+        overflow: visible;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+
+
+    /* Le filtre actuellement ouvert passe devant les autres */
+
+    .filter-item.open {
+        height: 100px;
+        margin-bottom: 82px;
+    }
+
+
+    /* ========================================
+    BOUTON
+    ======================================== */
+
+    .mobile-filter-btn {
+        width: 100%;
+        height: 70px;
+
+        padding: 0 20px;
+
+        border: none;
+        border-radius: 40px;
+
+        background: white;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        cursor: pointer;
+
+        text-align: left;
+    }
+
+
+    /* ========================================
+    TITRE
+    ======================================== */
+
+    .filter-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: black;
+        font-family: "Manrope", sans-serif;
+    }
+
+
+    /* ========================================
+    SOUS-TITRE
+    ======================================== */
+
+    .filter-subtitle {
+        font-size: 13px;
+        text-align: right;
+        margin-left: 15px;
+        color: #B8B8B8;
+        font-family: "Manrope", sans-serif;
+        display: block;
+        font-weight:400 ;
+    }
+
+
+    /* ========================================
+    DROPDOWN
+    ======================================== */
+
+    .mobile-dropdown {
+        position: absolute;
+        top: 55px;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
+        background: white;
+        padding: 5px 20px 20px;
+        border-radius: 0 0 30px 30px;
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-5px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        height: 129px;
+        overflow: hidden;
+    }
+
+
+    /* ========================================
+    DROPDOWN OUVERT
+    ======================================== */
+
+    .filter-item.open .mobile-dropdown {
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        margin-top: 10px;
+    }
+
+
+    /* ========================================
+    TITRE DU DROPDOWN
+    ======================================== */
+
+    .dropdown-title {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: #97D643;
+        font-family: "Manrope", sans-serif;
+        display: block;
+        font-weight: 400;
+    }
+
+
+    /* ========================================
+    ZONE SCROLLABLE
+    ======================================== */
+
+    .dropdown-scroll {
+        max-height: 86px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+
+    /* ========================================
+    OPTIONS
+    ======================================== */
+
+    .option {
+        width: 87%;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        font-size: 16px;
+        color: #222;
+        cursor: pointer;
+        text-align: left;
+        font-family: "Manrope", sans-serif;
+        display: flex;
+        font-weight: 400;
+        align-items: center;
+        border: 1px solid black;
+        padding: 10px;
+        border-radius: 26px;
+    }
+
+    .option:has(input:checked) {
+        background-color: #97D643;
+    }
+
+
+    /* ========================================
+    RADIO
+    ======================================== */
+
+    .option input {
+
+        margin: 0;
+
+        flex-shrink: 0;
+
+        accent-color: #8bc34a;
+
+    }
+
+
+    /* ========================================
+    SCROLLBAR
+    ======================================== */
+
+    .dropdown-scroll::-webkit-scrollbar {
+
+        width: 4px;
+
+    }
+
+    .dropdown-scroll::-webkit-scrollbar-track {
+
+        background: transparent;
+
+    }
+
+    .dropdown-scroll::-webkit-scrollbar-thumb {
+
+        background: #ccc;
+
+        border-radius: 10px;
+
+    }
+
+
+    /* Firefox */
+
+    .dropdown-scroll {
+
+        scrollbar-width: thin;
+
+        scrollbar-color: #ccc transparent;
+
+    }
+
+    .option input{
+        display: none;
+    }
+
+
+/*************************** Page 2*/
+
+.svg_BirdPoint--modif{
+    visibility: hidden;
+}
+
+.haut_map{
+position: relative;
+    height: 80vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_Maps{
+    margin-top: 37%;
+    width: 212px;
+}
+
+.logo_MapsBird{
+    position: absolute;
+    left: 6%;
+    top: -8%;
+    width: 44%;
+}
+
+.container_blocTxt{
+    height:  945vh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.25fr 2fr 2fr 0.25fr;
+    grid-template-rows: 0.25fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 0.25fr;
+}
+
+.BlocTxt_1{
+    grid-column: 2/4;
+    grid-row: 2/3;
+    background-color: #9acb58;
+}
+
+.BlocTxt_1 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+.BlocTxt_2{
+    grid-column: 2/4;
+    grid-row: 4/5;
+    background-color: #9acb58;
+}
+
+.BlocTxt_2 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.BlocTxt_3{
+    grid-column: 2/4;
+    grid-row: 6/7;
+    background-color: #9acb58;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.BlocTxt_3 h2{
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.4;
+}
+
+.BlocTxt_3 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+.BlocTxt_4{
+    grid-column: 2/4;
+    grid-row: 7/8;
+    background-color: #9acb58;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.BlocTxt_5{
+    grid-column: 2/4;
+    grid-row: 9/10;
+    background-color: #9acb58;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.BlocTxt_5 h2{
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.4;
+}
+
+.BlocTxt_5 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+.BlocTxt_6{
+    grid-column: 2/4;
+    grid-row: 11/12;
+    background-color: #9acb58;
+}
+
+.BlocTxt_6 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.BlocTxt_7{
+    grid-column: 2/4;
+    grid-row: 12/13;
+    background-color: #9acb58;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.Conclusion{
+    height:  220vh;
+    overflow: hidden;
+    background-color: white;
+    display: grid;
+    grid-template-columns: 0.25fr 2fr 2fr 0.25fr;
+    grid-template-rows: 0.25fr 2fr 2fr 0.25fr;
+}
+
+.BlocTxt_8{
+    grid-column: 2/4;
+    grid-row: 2/4;
+    background-color: #9acb58;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.BlocTxt_8 h2{
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.4;
+}
+
+.BlocTxt_8 p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+/************************ Footer*/
+
+footer{
+    position: absolute;
+    width: 100%;
+    height: 61px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-sizing: border-box;
+}
+
+footer p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    margin-top: 20px;
+    color: #FF5B5B;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(min-width: 390px){
+    .container_blocTxt {
+        height: 747vh;
+    }
+
+    .svg_cocktails {
+        bottom: -2%;
+    }
+
+    .svg_coin {
+        right: 8%;
+        bottom: -4%;
+    }
+
+    .svg_culturel {
+        top: 32%;
+    }
+
+
+    .svg_marker {
+        top: -3%;
+    }
+
+    .svg_beer {
+        right: 10%;
+        top: 5%;
+    }
+}
+
+@media(min-width: 410px){
+    .container_blocTxt {
+        height: 703vh;
+    }
+
+    .Conclusion {
+        height: 180vh;
+    }
+
+    header {
+        height: 55px;
+    }
+
+    .svg_cocktails {
+        width: 70px;
+        left: 5%;
+        bottom: -2%;
+    }
+
+    .svg_coin {
+        right: 5%;
+        bottom: 0%;
+        width: 70px;
+    }
+
+    .svg_homme {
+        right: 4%;
+        width: 70px;
+        top: 31%;
+    }
+
+    .svg_beer {
+        right: 7%;
+        width: 70px;
+    }
+
+    .svg_marker {
+        left: 43%;
+        top: -2%;
+        width: 70px;
+    }
+
+    .svg_burger {
+        width: 70px;
+        top: 10%;
+    }
+
+    .svg_culturel {
+        left: 8%;
+        top: 33%;
+        width: 70px;
+    }
+}
+
+@media(min-width: 430px){
+    .container_blocTxt {
+        height: 676vh;
+    }
+}
+
+@media(min-width: 768px){
+    .container_blocTxt {
+        height: 616vh;
+    }
+
+    .Conclusion {
+        height: 95vh;
+    }
+
+    .logo_Maps {
+        width: 50%;
+    }
+
+    .logo_MapsBird {
+        top: -1%;
+    }
+
+    .containerTxt_accueil {
+        padding: 0 16%;
+    }
+
+    .containerTxt_accueil p {
+        font-size: 44px;
+
+    }
+
+    .logo_Bird {
+        width: 259px;
+    }
+
+    .svg_marker {
+        width: 90px;
+    }
+
+    .svg_beer {
+        right: 12%;
+        width: 90px;
+        top: 11%;
+    }
+
+    .svg_homme {
+        right: 12%;
+        width: 90px;
+    }
+
+    .svg_burger {
+        width: 90px;
+        top: 10%;
+        left: 9%;
+    }
+
+    .svg_culturel {
+        width: 90px;
+    }
+
+    .svg_cocktails {
+        width: 90px;
+        bottom: 6%;
+    }
+
+    .svg_coin {
+        right: 11%;
+        bottom: 3%;
+        width: 90px;
+    }
+}
+
+@media(min-width: 820px){
+    .container_blocTxt {
+        height: 534vh;
+    }
+
+    .BlocTxt_2 {
+        grid-column: 2 / 3;
+    }
+
+    .BlocTxt_6 {
+        grid-column: 2 / 3;
+    }
+
+     .svg_marker {
+        width: 105px;
+    }
+
+    .svg_beer {
+        width: 105px;
+    }
+
+    .svg_homme {
+        width: 105px;
+    }
+
+    .svg_burger {
+        width: 105px;
+    }
+
+    .svg_culturel {
+        width: 105px;
+    }
+
+    .svg_cocktails {
+        width: 105px;
+    }
+
+    .svg_coin {
+        width: 105px;
+    }
+
+    .logo_Bird {
+        width: 269px;
+    }
+}
+
+@media(min-width: 1024px){
+    .container_blocTxt {
+        height: 461vh;
+    }
+
+    .logo_MapsBird {
+        top: 5%;
+        width: 35%;
+    }
+
+    .logo_Bird {
+        width: 309px;
+    }
+
+    .containerTxt_accueil p {
+        font-size: 60px;
+    }
+
+    .svg_marker {
+        width: 125px;
+        top: 0%;
+    }
+
+    .svg_beer {
+        width: 125px;
+    }
+
+    .svg_homme {
+        width: 125px;
+    }
+
+    .svg_burger {
+        width: 125px;
+    }
+
+    .svg_culturel {
+        width: 125px;
+    }
+
+    .svg_cocktails {
+        width: 125px;
+    }
+
+    .svg_coin {
+        width: 125px;
+    }
+}
+
+@media(min-width: 1200px){
+
+    .logo_Maps {
+        margin-top: 22%;
+        width: 33%;
+    }
+
+    .logo_MapsBird {
+        width: 25%;
+    }
+
+    .BlocTxt_1 {
+        grid-column: 2 / 3;
+    }
+
+    .BlocTxt_2 {
+        grid-column: 3 / 4;
+    }
+
+    .BlocTxt_3 {
+        grid-column: 2 / 3;
+    }
+
+    .BlocTxt_4 {
+        grid-column: 3 / 4;
+    }
+
+    .BlocTxt_5 {
+        grid-column: 2 / 3;
+    }
+
+    .BlocTxt_6 {
+        grid-column: 3 / 4;
+    }
+
+    .BlocTxt_7 {
+        grid-column: 2 / 3;
+    }
+
+    .BlocTxt_8 {
+        grid-column: 3 / 4;
+    }
+
+    .svg_cocktails{
+        left: 84%;
+        top: 13%;
+    }
+
+    .svg_homme{
+        right: 24%;
+        top: 2%;
+    }
+
+    .svg_culturel{
+        position: absolute;
+        left: 44%;
+        top: 7%;
+    }
+
+    .svg_marker{
+        left: 25%;
+        top: 3%;
+    }
+
+    .svg_burger{
+        top: 73%;
+        left: 83%;
+    }
+
+    .svg_beer{
+        right: 32%;
+        top: 78%;
+    }
+
+    .svg_coin{
+        left: 29%;
+        bottom: 8%;
+    }
+
+    #filterPanel{
+        display: none;
+    }
+
+    .accueil {
+        align-items: center;
+        justify-content: end;
+    }
+
+    .containerTxt_accueil p {
+        text-align: left;
+    }
+
+    .containerTxt_accueil {
+        width: 60%;
+        height: 50%;
+        padding: 0 5%;
+    }
+
+    .logo_Bird {
+        left: 17%;
+    }
+
+    .mobile-search {
+        display: none;
+    }
+
+    .search-container {
+        display: block;
+        position: absolute;
+
+        top: 35px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 70%;
+
+        height: 67px;
+
+        display: flex;
+        align-items: center;
+        gap: 30px;
+
+        background: transparent;
+
+        border-radius: 40px;
+
+        z-index: 1000;
+    }
+
+
+    .svg_pictogramme{
+        width: 16%;
+    }
+
+    .svg_pictogramme--modif{
+        width: 11%;
+    }
+
+    .search-bar {
+        height: 100%;
+
+        flex: 1;
+
+        display: flex;
+        align-items: stretch;
+
+        border-radius: 40px 0 0 40px;
+
+        border-radius: 40px;
+        overflow: visible;
+        border: 2px solid #CFC1C1;
+
+        overflow: visible;
+    }
+
+
+    .filter-container {
+        position: relative;
+
+        height: 100%;
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+
+    .filter-button {
+        width: 100%;
+        height: 67px;
+
+        border: none;
+
+        border-right: 1px solid #cfcfcf;
+
+        background: white;
+
+        cursor: pointer;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 5px 8px;
+        transition: all 1s;
+
+    }
+
+    .filter-button:hover{
+        border-radius: 0px 40px 40px 0px;
+    }
+
+    .restaurant_button{
+        border-radius: 0px 40px 40px 0px;
+        border-right: transparent;
+    }
+
+
+    /* Premier filtre */
+
+    .filter-container:first-child .filter-button {
+        border-radius: 40px 0 0 40px;
+    }
+
+
+    /* Hover */
+
+    .filter-button:hover {
+        background: #fafafa;
+    }
+
+    .filter-title {
+        color: black;
+
+        line-height: 18px;
+        font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    font-size: 16px ;
+    }
+
+
+    /* ==========================================
+    SOUS-TITRE DU FILTRE
+    ========================================== */
+
+    .filter-subtitle {
+        margin-top: 5px;
+
+        color: #c8c8c8;
+
+        font-family: "Manrope", sans-serif;
+
+        font-size: 14px;
+
+        font-weight: 400;
+
+        line-height: 15px;
+
+        white-space: nowrap;
+    }
+
+
+    /* ==========================================
+    CONTAINER DU BOUTON RECHERCHE
+    ========================================== */
+
+    .search-button-container {
+        width: 203px;
+
+        height: 100%;
+
+        flex-shrink: 0;
+    }
+
+
+    /* ==========================================
+    BOUTON RECHERCHE
+    ========================================== */
+
+    .search-button {
+        width: 100%;
+
+        height: 67px;
+
+        border: none;
+
+        border-radius: 40px;
+
+        background: #ff5757;
+
+        color: white;
+
+        font-size: 21px;
+
+        font-weight: 400;
+
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+
+    /* ==========================================
+    DROPDOWN
+    ========================================== */
+
+    .dropdown {
+        position: absolute;
+
+        top: 79px;
+        left: 0;
+
+        width: 255px;
+
+        padding: 13px 12px 16px;
+
+        background: white;
+
+        border-radius: 28px;
+
+        box-shadow:
+            0 2px 8px rgba(0, 0, 0, 0.12);
+
+        display: none;
+
+        z-index: 2000;
+    }
+
+
+    /* Dropdown ouvert */
+
+    .dropdown.show {
+        display: block;
+    }
+
+
+    /* ==========================================
+    TRIANGLE DU DROPDOWN
+    ========================================== */
+
+    .dropdown::before {
+        content: "";
+
+        position: absolute;
+
+        top: -8px;
+        left: 45px;
+
+        width: 16px;
+        height: 16px;
+
+        background: white;
+
+        transform: rotate(45deg);
+    }
+
+
+    /* ==========================================
+    TITRE DU DROPDOWN
+    ========================================== */
+
+    .dropdown-title {
+        position: relative;
+
+        margin: 0 14px 7px;
+
+        color: #9acb58;
+
+        font-family: "Manrope", sans-serif;
+
+        font-size: 14px;
+
+        font-weight: 400;
+
+        z-index: 2;
+    }
+
+
+    /* ==========================================
+    OPTION
+    ========================================== */
+
+    form span{
+        font-family: "Manrope", sans-serif;
+
+        font-size: 16px;
+
+        font-weight: 400;
+    }
+
+    .option {
+        width: 89%;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 18px;
+        cursor: pointer;
+        color: #222;
+        font-size: 13px;
+        gap: 15px;
+    }
+
+
+    /* Hover option */
+
+    .option:hover {
+        background: #E8E5E5;
+    }
+
+    input:focus{
+        outline: none;
+        box-shadow: none;
+    }
+
+
+    /* ==========================================
+    RADIO
+    ========================================== */
+
+    .option input {
+        margin-right: 12px;
+
+        accent-color: #9acb58;
+        display: none;
+    }
+
+}
+
+@media(min-width: 1400px){
+    .BlocTxt_2 p {
+        font-size: 32px;
+    }
+
+    .BlocTxt_6 p {
+        font-size: 32px;
+    }
+
+    .svg_cocktails{
+        width: 155px;
+        top: 17%;
+    }
+
+    .svg_homme{
+        width: 155px;
+    }
+
+    .svg_culturel{
+        width: 155px;
+        top: 11%;
+    }
+
+    .svg_marker{
+        width: 155px;
+    }
+
+    .svg_burger{
+        width: 155px;
+        top: 69%;
+        left: 80%;
+    }
+
+    .svg_beer{
+        width: 155px;
+    }
+
+    .svg_coin{
+        width: 155px;
+    }
+
+    .containerTxt_accueil {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo_Bird {
+        width: 359px;
+        top: 37%;
+    }
+}
+
+@media(min-width: 1600px){
+
+    .logo_Maps {
+        margin-top: 18%;
+    }
+
+    .svg_cocktails{
+        width: 203px;
+    }
+
+    .svg_homme{
+        width: 203px;
+        right: 20%;
+    }
+
+    .svg_culturel{
+        width: 203px;
+        top: 9%;
+    }
+
+    .svg_marker{
+        width: 203px;
+    }
+
+    .svg_burger{
+        width: 203px;
+        top: 72%;
+        left: 77%;
+    }
+
+    .svg_beer{
+        width: 203px;
+    }
+
+    .svg_coin{
+        width: 203px;
+    }
+
+    .containerTxt_accueil {
+        padding: 0% 0%;
+    }
+
+    .logo_Bird {
+        width: 431px;
+        top: 42%;
+        left: 19%;
+    }
+}
+
+@media(min-width: 1700px){
+
+    .logo_MapsBird {
+        width: 25%;
+    }
+
+    .containerTxt_accueil{
+        width: 53%;
+    }
+
+    .containerTxt_accueil p{
+        font-size: 64px;
+    }
+
+    .logo_Bird {
+        width: 481px;
+        top: 45%;
+        left: 24%;
+    }
+
+    .svg_coin {
+        left: 35%;
+    }
+
+    .svg_burger {
+        top: 74%;
+        left: 77%;
+    }
+}
+
