@@ -180,137 +180,145 @@ nextBtn.addEventListener('click', () => {
 });
 
 
-// Import the needed libraries.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 
 const API_KEY = "AIzaSyCjd6fZxCAmPN_3VX5TKNFhevLahT4MgAw";
+
+let map;
+let Route;
+let AdvancedMarkerElement;
+
 async function initMap() {
+  setOptions({ key: API_KEY, v: 'weekly' });
 
-  setOptions({
-    key: API_KEY,
-    v: 'weekly'
-  });
-
-  // Import des librairies
   const { Map } = await importLibrary('maps');
-  const { Route } = await importLibrary('routes');
-  const { AdvancedMarkerElement } = await importLibrary('marker');
+  Route = (await importLibrary('routes')).Route;
+  AdvancedMarkerElement = (await importLibrary('marker')).AdvancedMarkerElement;
 
-  const start = {
-    lat: 50.8466,
-    lng: 4.3528
-  };
+  const start = { lat: 50.8466, lng: 4.3528 };
 
-  // --- LISTE DES ITINÉRAIRES ---
-  const routes = [
-    {
-      destination: {
-        lat: 50.83639945260614,
-        lng: 4.362710113229954
-      },
-
-      waypoints: [
-        {
-          location: {
-            lat: 50.84598703717552,
-            lng: 4.3505978113781945
-          }
-        },
-        {
-          location: {
-            lat: 50.84342201389283,
-            lng: 4.358520624869988
-          }
-        }
-      ]
-    }
-  ];
-
-  // --- CARTE ---
-  const map = new Map(document.getElementById('map'), {
+  map = new Map(document.getElementById('map'), {
     center: start,
     zoom: 15,
-
-    mapTypeControl: false,
-    streetViewControl: false,
-    fullscreenControl: false,
-    zoomControl: false,
-    rotateControl: false,
-
     mapId: 'DEMO_MAP_ID'
   });
 
-  // --- MARQUEUR DE DÉPART ---
   new AdvancedMarkerElement({
     position: start,
     map: map,
     title: "Départ : Grand-Place"
   });
-
-  // --- COULEURS ---
-  const colors = [
-    "#FF0000",
-    "#008000",
-    "#0000FF",
-    "#FF8C00",
-    "#800080"
-  ];
-
-  // --- GÉNÉRATION DES ITINÉRAIRES ---
-  for (const [index, route] of routes.entries()) {
-
-    try {
-
-      const intermediates = route.waypoints.map(waypoint => ({
-        location: waypoint.location
-      }));
-
-      const request = {
-        origin: start,
-        destination: route.destination,
-        intermediates: intermediates,
-        travelMode: 'WALKING',
-        fields: ['path']
-      };
-
-      const { routes: computedRoutes } =
-        await Route.computeRoutes(request);
-
-      if (!computedRoutes || computedRoutes.length === 0) {
-        console.warn(
-          `Aucun itinéraire trouvé pour la route ${index + 1}`
-        );
-        continue;
-      }
-
-      const computedRoute = computedRoutes[0];
-
-      // --- POLYLINE ---
-      const polylines = computedRoute.createPolylines({
-        polylineOptions: {
-          strokeColor: colors[index],
-          strokeWeight: 5,
-          strokeOpacity: 1
-        }
-      });
-
-      polylines.forEach(polyline => {
-        polyline.setMap(map);
-      });
-
-    } catch (error) {
-
-      console.error(
-        `Erreur itinéraire ${index + 1}:`,
-        error
-      );
-
-    }
-  }
 }
 
-initMap();
+initMap().then(() => {
+  document.querySelector(".search-button").addEventListener("click", lancerRecherche);
+});
 
+function getFormData() {
+  return {
+    sortie: document.querySelector('input[name="sortie"]:checked')?.value,
+    budget: document.querySelector('input[name="budget"]:checked')?.value,
+    activite: document.querySelector('input[name="activite"]:checked')?.value,
+    restaurant: document.querySelector('input[name="restaurant"]:checked')?.value,
+    bar: document.querySelector('input[name="bar"]:checked')?.value
+  };
+}
+
+async function chargerLieux() {
+  const response = await fetch("assets/data/lieux.json");
+  return await response.json();
+}
+
+function filtrerLieux(lieux, data) {
+  return lieux.filter(lieu => {
+    const okSortie = lieu.sortie.includes(data.sortie);
+    const okBudget = lieu.budget === data.budget;
+    return okSortie && okBudget;
+  });
+}
+
+function genererChemin(lieuxFiltres, data) {
+  const activite = lieuxFiltres.find(l => l.activite === data.activite);
+  const resto = lieuxFiltres.find(l => l.restaurant === data.restaurant);
+  const bar = lieuxFiltres.find(l => l.bar === data.bar);
+  return { activite, resto, bar };
+}
+
+function ajouterMarkers(chemin) {
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: chemin.activite.lat, lng: chemin.activite.lng },
+    title: chemin.activite.nom
+  });
+
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: chemin.bar.lat, lng: chemin.bar.lng },
+    title: chemin.bar.nom
+  });
+
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: chemin.resto.lat, lng: chemin.resto.lng },
+    title: chemin.resto.nom
+  });
+}
+
+function afficherChemin(chemin) {
+  const start = { lat: 50.8466, lng: 4.3528 };
+
+  const request = {
+    origin: start,
+    destination: { lat: chemin.resto.lat, lng: chemin.resto.lng },
+    intermediates: [
+      { location: { lat: chemin.activite.lat, lng: chemin.activite.lng } },
+      { location: { lat: chemin.bar.lat, lng: chemin.bar.lng } }
+    ],
+    travelMode: "WALKING"
+  };
+
+  Route.computeRoutes(request).then(({ routes }) => {
+    const computedRoute = routes[0];
+
+    const polylines = computedRoute.createPolylines({
+      polylineOptions: {
+        strokeColor: "#FF0000",
+        strokeWeight: 4
+      }
+    });
+
+    polylines.forEach(polyline => polyline.setMap(map));
+  });
+}
+
+async function lancerRecherche() {
+  const data = getFormData();
+  const lieux = await chargerLieux();
+  const lieuxFiltres = filtrerLieux(lieux, data);
+  const chemin = genererChemin(lieuxFiltres, data);
+  ajouterMarkers(chemin);
+  afficherChemin(chemin);
+}
 
 
 
