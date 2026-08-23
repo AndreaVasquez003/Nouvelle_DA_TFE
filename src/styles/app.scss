@@ -144,8 +144,8 @@ main{
         border: 2px solid #CFC1C1;
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         z-index: 2000;
-        width: 341px;
-        height: 64px;
+        width: 320px;
+        height: 43px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -246,6 +246,15 @@ main{
         border-radius: 8px;
         padding: 10px 20px;
         cursor: pointer;
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        transition: background-color 0.2s ease;
+    }
+
+    .next-btn.search-mode {
+        background-color: #9acb58;;
+        color: white;
         font-family: "Manrope", sans-serif;
         font-size: 16px;
         font-weight: 400;
@@ -1081,6 +1090,7 @@ footer p{
         border: 2px solid #CFC1C1;
 
         overflow: visible;
+        background: #DBD7D7;
     }
 
 
@@ -1115,12 +1125,12 @@ footer p{
 
         padding: 5px 8px;
         transition: all 1s;
-
+         transition: background-color 0.2s ease, border-radius 0.2s ease;
     }
 
-    .filter-button:hover{
-        border-radius: 0px 40px 40px 0px;
-    }
+    // .filter-button:hover{
+    //     border-radius: 0px 40px 40px 0px;
+    // }
 
     .restaurant_button{
         border-radius: 0px 40px 40px 0px;

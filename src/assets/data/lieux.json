@@ -11,7 +11,7 @@
     "bar": null,
     "activite": "divertissement",
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
     "lat": 50.84590998064732,
     "lng": 4.3506343367253075
   },
@@ -26,7 +26,7 @@
     "bar": null,
     "activite": "historique",
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
     "lat": 50.84726219804642,
     "lng": 4.3545728979610825
   },
@@ -41,7 +41,7 @@
     "bar": null,
     "activite": "divertissement",
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
     "lat": 50.84761015150179,
     "lng": 4.354601607154431
   },
@@ -76,7 +76,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.84845804729725,
     "lng": 4.355897119449207
@@ -183,7 +183,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.85018289885493,
     "lng": 4.350017988874182
@@ -237,7 +237,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.8432661514094,
     "lng": 4.358534221422115
@@ -291,7 +291,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.839638663139276,
     "lng": 4.360825036995024
@@ -309,7 +309,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.839702439201055,
     "lng": 4.3602508221092675
@@ -327,7 +327,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.840030590975594,
     "lng": 4.359751280860334
@@ -363,7 +363,7 @@
     "activite": "divertissement",
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.83587506688513,
     "lng": 4.355133808878271
@@ -417,7 +417,7 @@
 
     "sortie": ["amis", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.837509091996054,
     "lng": 4.353991767402225
@@ -453,7 +453,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82117796747712,
     "lng": 4.360866398151647
@@ -471,7 +471,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.82078090567241,
     "lng": 4.361106750693734
@@ -489,7 +489,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.81941115557895,
     "lng": 4.3614897671621
@@ -508,7 +508,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.804487223298146,
     "lng": 4.380761896909643
@@ -634,7 +634,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.82952678560065,
     "lng": 4.370418821924423
@@ -652,7 +652,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.83570608894089,
     "lng": 4.36960568684623
@@ -669,7 +669,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82755981406425,
     "lng": 4.3815038064633445
@@ -687,7 +687,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.817152551566224,
     "lng": 4.372179885390608
@@ -704,7 +704,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.820465410435716,
     "lng": 4.362904109983122
@@ -721,7 +721,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.820265707851576,
     "lng": 4.362797808102321
@@ -738,7 +738,7 @@
     "activite": null,
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.81594226136774,
     "lng": 4.390085089548089
@@ -755,7 +755,7 @@
     "activite": null,
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.827144443985105,
     "lng": 4.373048206934013
@@ -845,7 +845,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.84400601738431,
     "lng": 4.3586908591615465
@@ -989,7 +989,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.853452876585045,
     "lng": 4.347817109570385
@@ -1025,7 +1025,7 @@
 
     "sortie": ["En couple", "Entre amis", "En famille"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.83072036942289,
     "lng": 4.357978261178497
@@ -1078,7 +1078,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.8499036872904,
     "lng": 4.350980615410097
@@ -1095,7 +1095,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.8209462854492,
     "lng": 4.361281907993197
@@ -1129,7 +1129,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82639298783718,
     "lng": 4.361780114236156
@@ -1233,7 +1233,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82808712085343,
     "lng": 4.371544310420333
@@ -1250,7 +1250,7 @@
     "activite": null,
 
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82551742050272,
     "lng": 4.360395529935086
@@ -1371,7 +1371,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.848157611901684,
     "lng": 4.354441568513304
@@ -1389,7 +1389,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.81167849998672,
     "lng": 4.368140348015374
@@ -1408,7 +1408,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.848101228148046,
     "lng": 4.353907728548725
@@ -1426,7 +1426,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.845623058710835,
     "lng": 4.352576450225029
@@ -1444,7 +1444,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "grand",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.825460777988624,
     "lng": 4.358475415828113
@@ -1462,7 +1462,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82710847892943,
     "lng": 4.35491595716385
@@ -1480,7 +1480,7 @@
 
     "sortie": ["En couple", "Entre amis"],
 
-    "budget": "moyen",
+    "budget": ["moyen","petit"],
 
     "lat": 50.82518780605761,
     "lng": 4.357112317485963

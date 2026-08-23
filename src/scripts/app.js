@@ -6,26 +6,28 @@
 
 
 
+const barMobile = document.querySelector(".search-barMobile");
+const filterPanel = document.getElementById("filterPanel");
+const closeBtn = document.querySelector(".close-btn");
+const mobileSearch = document.querySelector(".mobile-search");
 
+if (barMobile && filterPanel) {
+    barMobile.addEventListener("click", () => {
+        filterPanel.classList.add("show");
+    });
+}
 
+if (closeBtn && filterPanel) {
+    closeBtn.addEventListener("click", () => {
+        filterPanel.classList.remove("show");
+    });
+}
 
-const mobileSearch = document.querySelector('.search-barMobile');
-const filterPanel = document.getElementById('filterPanel');
-const closeBtn = document.querySelector('.close-btn');
+const filterButtons =
+    document.querySelectorAll(".filter-button");
 
-mobileSearch.addEventListener('click', () => {
-    filterPanel.classList.add('show');
-});
-
-closeBtn.addEventListener('click', () => {
-    filterPanel.classList.remove('show');
-});
-
-
-
-const filterButtons = document.querySelectorAll(".filter-button");
-const dropdowns = document.querySelectorAll(".dropdown");
-
+const dropdowns =
+    document.querySelectorAll(".dropdown");
 
 filterButtons.forEach(button => {
 
@@ -33,24 +35,32 @@ filterButtons.forEach(button => {
 
         event.stopPropagation();
 
-        const filterContainer = button.closest(".filter-container");
-        const currentDropdown = filterContainer.querySelector(".dropdown");
-        const isOpen = currentDropdown.classList.contains("show");
+        const filterContainer =
+            button.closest(".filter-container");
 
+        if (!filterContainer) {
+            return;
+        }
+
+        const currentDropdown =
+            filterContainer.querySelector(".dropdown");
+
+        if (!currentDropdown) {
+            return;
+        }
+
+        const isOpen =
+            currentDropdown.classList.contains("show");
 
         dropdowns.forEach(dropdown => {
             dropdown.classList.remove("show");
         });
 
-
         if (!isOpen) {
             currentDropdown.classList.add("show");
         }
-
     });
-
 });
-
 
 dropdowns.forEach(dropdown => {
 
@@ -60,7 +70,6 @@ dropdowns.forEach(dropdown => {
 
 });
 
-
 document.addEventListener("click", () => {
 
     dropdowns.forEach(dropdown => {
@@ -69,38 +78,37 @@ document.addEventListener("click", () => {
 
 });
 
-
-const filterItems = document.querySelectorAll('.filter-item');
-
+const filterItems =
+    document.querySelectorAll(".filter-item");
 
 filterItems.forEach(filterItem => {
 
-    const button = filterItem.querySelector('.mobile-filter-btn');
-    const subtitle = filterItem.querySelector('.filter-subtitle');
-    const dropdown = filterItem.querySelector('.mobile-dropdown');
+    const button =
+        filterItem.querySelector(".mobile-filter-btn");
 
-    const options = filterItem.querySelectorAll(
-        '.option input[type="radio"]'
-    );
+    const subtitle =
+        filterItem.querySelector(".filter-subtitle");
 
+    const options =
+        filterItem.querySelectorAll(
+            '.option input[type="radio"]'
+        );
 
-    /* ========================================
-       OUVRIR / FERMER LE DROPDOWN
-    ======================================== */
+    if (!button || !subtitle) {
+        return;
+    }
 
-    button.addEventListener('click', () => {
+    button.addEventListener("click", () => {
 
-        const isOpen = filterItem.classList.contains('open');
-
-
-        /* Fermer tous les autres filtres */
+        const isOpen =
+            filterItem.classList.contains("open");
 
         filterItems.forEach(item => {
 
-            item.classList.remove('open');
+            item.classList.remove("open");
 
             const itemSubtitle =
-                item.querySelector('.filter-subtitle');
+                item.querySelector(".filter-subtitle");
 
             if (itemSubtitle) {
 
@@ -108,77 +116,90 @@ filterItems.forEach(filterItem => {
                     itemSubtitle.dataset.default;
 
                 if (defaultText) {
-                    itemSubtitle.textContent = defaultText;
+                    itemSubtitle.textContent =
+                        defaultText;
                 }
-
             }
-
         });
-
-
-        /* Si le filtre était fermé → on l'ouvre */
 
         if (!isOpen) {
 
-            filterItem.classList.add('open');
+            filterItem.classList.add("open");
 
-            subtitle.textContent =
-                '';
-
+            subtitle.textContent = "";
         }
-
     });
-
-
-    /* ========================================
-       CHOIX D'UNE OPTION
-    ======================================== */
 
     options.forEach(option => {
 
-        option.addEventListener('change', () => {
+        option.addEventListener("change", () => {
 
-            const selectedText =
-                option.closest('.option').querySelector('span').textContent;
+            const optionContainer =
+                option.closest(".option");
 
+            if (!optionContainer) {
+                return;
+            }
 
-            /* Mettre le choix dans le bouton */
+            const span =
+                optionContainer.querySelector("span");
 
-            subtitle.textContent = selectedText;
+            if (span) {
+                subtitle.textContent =
+                    span.textContent;
+            }
 
-
-            /* Fermer le dropdown */
-
-            filterItem.classList.remove('open');
-
+            filterItem.classList.remove("open");
         });
-
     });
-
 });
 
-const filterItems2 = document.querySelectorAll('.filter-item');
-const nextBtn = document.querySelector('.next-btn');
+
+const filterItems2 = document.querySelectorAll(".filter-item");
+const nextBtn = document.querySelector(".next-btn");
 
 let currentIndex = 0;
 
-// Ouvrir le premier filtre au chargement
-filterItems[currentIndex].classList.add('open');
+function passerEnRecherche() {
+    nextBtn.textContent = "Recherche";
+    nextBtn.classList.add("search-mode");
 
-nextBtn.addEventListener('click', () => {
+    nextBtn.removeEventListener("click", suivant);
+    nextBtn.addEventListener("click", lancerRecherche);
+}
 
-    // Fermer le filtre actuel
-    filterItems2[currentIndex].classList.remove('open');
+function suivant() {
+    if (currentIndex >= filterItems2.length - 1) {
+        return;
+    }
 
-    // Avancer
+    filterItems2[currentIndex].classList.remove("open");
     currentIndex++;
 
-    // Si on n’a pas dépassé la liste
-    if (currentIndex < filterItems2.length) {
-        filterItems2[currentIndex].classList.add('open');
-    }
+    filterItems2[currentIndex].classList.add("open");
+}
+
+if (filterItems2.length > 0) {
+    filterItems2[0].classList.add("open");
+}
+
+filterItems2.forEach((filterItem, index) => {
+    const options = filterItem.querySelectorAll(
+        '.option input[type="radio"]'
+    );
+
+    options.forEach(option => {
+        option.addEventListener("change", () => {
+            if (index === filterItems2.length - 1) {
+                passerEnRecherche();
+            }
+        });
+    });
 });
 
+if (nextBtn) {
+    nextBtn.addEventListener("click", suivant);
+}
 
 
 
@@ -199,11 +220,9 @@ nextBtn.addEventListener('click', () => {
 
 
 
-
-import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
+import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 
 const API_KEY = "AIzaSyCjd6fZxCAmPN_3VX5TKNFhevLahT4MgAw";
-
 
 let map;
 let Route;
@@ -212,312 +231,992 @@ let AdvancedMarkerElement;
 let currentPolylines = [];
 let currentMarkers = [];
 
+const ROUTE_COLORS = [
+    "#FF0000",
+    "#0066FF",
+    "#545136",
+    "#9900FF",
+    "#FF8800",
+    "#FF1493",
+    "#00B8D4",
+    "#FFD000",
+    "#8B4513",
+    "#00CC99"
+];
+
 async function initMap() {
-  setOptions({
-    key: API_KEY,
-    v: "weekly"
-  });
 
-  const { Map } = await importLibrary("maps");
-  const { Route: RouteClass } = await importLibrary("routes");
-  const { AdvancedMarkerElement: MarkerClass } = await importLibrary("marker");
+    setOptions({
+        key: API_KEY,
+        v: "weekly"
+    });
 
-  Route = RouteClass;
-  AdvancedMarkerElement = MarkerClass;
+    const { Map } =
+        await importLibrary("maps");
 
-  const start = {
-    lat: 50.8466,
-    lng: 4.3528
-  };
+    const routesLibrary =
+        await importLibrary("routes");
 
-  map = new Map(document.getElementById("map"), {
-    center: start,
-    zoom: 15,
-    mapId: "DEMO_MAP_ID",
-    disableDefaultUI: true
-  });
+    Route =
+        routesLibrary.Route;
 
-  const marker = new AdvancedMarkerElement({
-    position: start,
-    map: map,
-    title: "Départ : Grand-Place"
-  });
+    const markerLibrary =
+        await importLibrary("marker");
 
-  currentMarkers.push(marker);
+    AdvancedMarkerElement =
+        markerLibrary.AdvancedMarkerElement;
+
+    const start = {
+        lat: 50.8466,
+        lng: 4.3528
+    };
+
+    map = new Map(
+        document.getElementById("map"),
+        {
+            center: start,
+            zoom: 15,
+            mapId: "DEMO_MAP_ID",
+            disableDefaultUI: true
+        }
+    );
+
+    const startElement =
+        creerMarkerElement(
+            "",
+            "#00A651"
+        );
+
+    const startMarker =
+        new AdvancedMarkerElement({
+            position: start,
+            map: map,
+            title: "Départ : Grand-Place",
+            content: startElement
+        });
+
+    currentMarkers.push(
+        startMarker
+    );
 }
 
 initMap()
-  .then(() => {
-    const searchButton = document.querySelector(".search-button");
+    .then(() => {
 
-    if (searchButton) {
-      searchButton.addEventListener("click", lancerRecherche);
-    }
-  })
-  .catch(error => {
-    console.error("Erreur initialisation Google Maps :", error);
-  });
+        const searchButton =
+            document.querySelector(
+                ".search-button"
+            );
+
+        if (searchButton) {
+
+            searchButton.addEventListener(
+                "click",
+                lancerRecherche
+            );
+
+        } else {
+
+            console.error(
+                "Le bouton .search-button est introuvable."
+            );
+        }
+    })
+    .catch(error => {
+
+        console.error(
+            "Erreur lors de l'initialisation de Google Maps :",
+            error
+        );
+    });
 
 function getFormData() {
-  return {
-    sortie: document.querySelector('input[name="sortie"]:checked')?.value,
-    budget: document.querySelector('input[name="budget"]:checked')?.value,
-    activite: document.querySelector('input[name="activite"]:checked')?.value,
-    restaurant: document.querySelector('input[name="restaurant"]:checked')?.value,
-    bar: document.querySelector('input[name="bar"]:checked')?.value
-  };
+
+    return {
+
+        sortie:
+            document.querySelector(
+                'input[name="sortie"]:checked'
+            )?.value,
+
+        budget:
+            document.querySelector(
+                'input[name="budget"]:checked'
+            )?.value,
+
+        activite:
+            document.querySelector(
+                'input[name="activite"]:checked'
+            )?.value,
+
+        restaurant:
+            document.querySelector(
+                'input[name="restaurant"]:checked'
+            )?.value,
+
+        bar:
+            document.querySelector(
+                'input[name="bar"]:checked'
+            )?.value
+    };
 }
 
 async function chargerLieux() {
-  const response = await fetch("assets/data/lieux.json");
 
-  if (!response.ok) {
-    throw new Error(`Erreur chargement lieux.json : ${response.status}`);
-  }
+    try {
 
-  return await response.json();
+        const response =
+            await fetch(
+                "assets/data/lieux.json"
+            );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Erreur HTTP ${response.status}`
+            );
+        }
+
+        return await response.json();
+
+    } catch (error) {
+
+        console.error(
+            "Erreur lors du chargement de lieux.json :",
+            error
+        );
+
+        return [];
+    }
 }
 
-function filtrerLieux(lieux, data) {
-  return lieux.filter(lieu => {
-    const okSortie =
-      lieu.sortie &&
-      data.sortie &&
-      lieu.sortie.includes(data.sortie);
+function normaliser(valeur) {
 
-    const okBudget =
-      lieu.budget === data.budget;
+    if (
+        valeur === null ||
+        valeur === undefined
+    ) {
+        return "";
+    }
 
-    return okSortie && okBudget;
-  });
+    return String(valeur)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .trim();
 }
 
-function genererChemin(lieuxFiltres, data) {
-  const activite = lieuxFiltres.find(
-    lieu => lieu.activite === data.activite
-  );
+function normaliserSortie(valeur) {
 
-  const resto = lieuxFiltres.find(
-    lieu => lieu.restaurant === data.restaurant
-  );
+    return normaliser(valeur)
+        .replace(
+            "en couple",
+            "couple"
+        )
+        .replace(
+            "entre amis",
+            "amis"
+        )
+        .replace(
+            "en famille",
+            "famille"
+        );
+}
 
-  const bar = lieuxFiltres.find(
-    lieu => lieu.bar === data.bar
-  );
+function correspondSortie(
+    lieu,
+    sortie
+) {
 
-  return {
-    activite,
-    bar,
-    resto
-  };
+    if (
+        !Array.isArray(lieu.sortie) ||
+        !sortie
+    ) {
+        return false;
+    }
+
+    const sortieRecherchee =
+        normaliserSortie(
+            sortie
+        );
+
+    return lieu.sortie.some(
+        item =>
+            normaliserSortie(item) ===
+            sortieRecherchee
+    );
+}
+
+function correspondCategorie(
+    valeurLieu,
+    valeurFormulaire
+) {
+
+    if (
+        valeurLieu === null ||
+        valeurLieu === undefined ||
+        valeurFormulaire === null ||
+        valeurFormulaire === undefined
+    ) {
+        return false;
+    }
+
+    const recherche =
+        normaliser(
+            valeurFormulaire
+        );
+
+    if (
+        Array.isArray(valeurLieu)
+    ) {
+
+        return valeurLieu.some(
+            item =>
+                normaliser(item) ===
+                recherche
+        );
+    }
+
+    return (
+        normaliser(valeurLieu) ===
+        recherche
+    );
+}
+
+function melangerTableau(
+    tableau
+) {
+
+    const copie = [
+        ...tableau
+    ];
+
+    for (
+        let i = copie.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() *
+                (i + 1)
+            );
+
+        [
+            copie[i],
+            copie[j]
+        ] = [
+            copie[j],
+            copie[i]
+        ];
+    }
+
+    return copie;
+}
+
+function trouverLieux(
+    lieuxCategorie,
+    preference,
+    data
+) {
+
+    if (!preference) {
+        return [];
+    }
+
+    const lieuxAvecPreference =
+        lieuxCategorie.filter(
+            lieu => {
+
+                let valeurCategorie;
+
+                if (
+                    lieu.activite !== null &&
+                    lieu.activite !== undefined
+                ) {
+
+                    valeurCategorie =
+                        lieu.activite;
+                }
+
+                if (
+                    lieu.bar !== null &&
+                    lieu.bar !== undefined
+                ) {
+
+                    valeurCategorie =
+                        lieu.bar;
+                }
+
+                if (
+                    lieu.restaurant !== null &&
+                    lieu.restaurant !== undefined
+                ) {
+
+                    valeurCategorie =
+                        lieu.restaurant;
+                }
+
+                return correspondCategorie(
+                    valeurCategorie,
+                    preference
+                );
+            }
+        );
+
+    if (
+        lieuxAvecPreference.length === 0
+    ) {
+        return [];
+    }
+
+    const sortieEtBudget =
+        lieuxAvecPreference.filter(
+            lieu =>
+                correspondSortie(
+                    lieu,
+                    data.sortie
+                ) &&
+                lieu.budget ===
+                    data.budget
+        );
+
+    if (
+        sortieEtBudget.length > 0
+    ) {
+
+        return melangerTableau(
+            sortieEtBudget
+        );
+    }
+
+    const sortie =
+        lieuxAvecPreference.filter(
+            lieu =>
+                correspondSortie(
+                    lieu,
+                    data.sortie
+                )
+        );
+
+    if (
+        sortie.length > 0
+    ) {
+
+        return melangerTableau(
+            sortie
+        );
+    }
+
+    const budget =
+        lieuxAvecPreference.filter(
+            lieu =>
+                lieu.budget ===
+                data.budget
+        );
+
+    if (
+        budget.length > 0
+    ) {
+
+        return melangerTableau(
+            budget
+        );
+    }
+
+    return melangerTableau(
+        lieuxAvecPreference
+    );
+}
+
+function genererChemins(
+    lieux,
+    data
+) {
+
+    const activites =
+        lieux.filter(
+            lieu =>
+                lieu.activite !== null &&
+                lieu.activite !== undefined
+        );
+
+    const bars =
+        lieux.filter(
+            lieu =>
+                lieu.bar !== null &&
+                lieu.bar !== undefined
+        );
+
+    const restaurants =
+        lieux.filter(
+            lieu =>
+                lieu.restaurant !== null &&
+                lieu.restaurant !== undefined
+        );
+
+    const activitesDisponibles =
+        trouverLieux(
+            activites,
+            data.activite,
+            data
+        );
+
+    const barsDisponibles =
+        trouverLieux(
+            bars,
+            data.bar,
+            data
+        );
+
+    const restaurantsDisponibles =
+        trouverLieux(
+            restaurants,
+            data.restaurant,
+            data
+        );
+
+    const nombreDeChemins =
+        Math.min(
+            activitesDisponibles.length,
+            barsDisponibles.length,
+            restaurantsDisponibles.length
+        );
+
+    const chemins = [];
+
+    for (
+        let i = 0;
+        i < nombreDeChemins;
+        i++
+    ) {
+
+        chemins.push({
+
+            activite:
+                activitesDisponibles[i],
+
+            bar:
+                barsDisponibles[i],
+
+            resto:
+                restaurantsDisponibles[i],
+
+            couleur:
+                ROUTE_COLORS[
+                    i %
+                    ROUTE_COLORS.length
+                ],
+
+            numero:
+                i + 1
+        });
+    }
+
+    return chemins;
 }
 
 function supprimerMarkers() {
-  currentMarkers.forEach(marker => {
-    marker.map = null;
-  });
 
-  currentMarkers = [];
+    currentMarkers.forEach(
+        marker => {
+
+            if (marker) {
+                marker.map = null;
+            }
+        }
+    );
+
+    currentMarkers = [];
 }
 
 function supprimerPolylines() {
-  currentPolylines.forEach(polyline => {
-    polyline.setMap(null);
-  });
 
-  currentPolylines = [];
+    currentPolylines.forEach(
+        polyline => {
+
+            if (polyline) {
+                polyline.setMap(null);
+            }
+        }
+    );
+
+    currentPolylines = [];
 }
 
-function ajouterMarkers(chemin) {
-  supprimerMarkers();
+function creerMarkerElement(
+    lettre,
+    couleur
+) {
 
-  const start = {
-    lat: 50.8466,
-    lng: 4.3528
-  };
+    const element =
+        document.createElement(
+            "div"
+        );
 
-  const startMarker = new AdvancedMarkerElement({
-    position: start,
-    map: map,
-    title: "Départ : Grand-Place"
-  });
+    element.style.width =
+        "36px";
 
-  currentMarkers.push(startMarker);
+    element.style.height =
+        "36px";
 
-  const activiteMarker = new AdvancedMarkerElement({
-    position: {
-      lat: Number(chemin.activite.lat),
-      lng: Number(chemin.activite.lng)
-    },
-    map: map,
-    title: chemin.activite.nom
-  });
+    element.style.borderRadius =
+        "50%";
 
-  const barMarker = new AdvancedMarkerElement({
-    position: {
-      lat: Number(chemin.bar.lat),
-      lng: Number(chemin.bar.lng)
-    },
-    map: map,
-    title: chemin.bar.nom
-  });
+    element.style.backgroundColor =
+        couleur;
 
-  const restoMarker = new AdvancedMarkerElement({
-    position: {
-      lat: Number(chemin.resto.lat),
-      lng: Number(chemin.resto.lng)
-    },
-    map: map,
-    title: chemin.resto.nom
-  });
+    element.style.border =
+        "3px solid white";
 
-  currentMarkers.push(
-    activiteMarker,
-    barMarker,
-    restoMarker
-  );
+    element.style.boxShadow =
+        "0 2px 6px rgba(0,0,0,0.35)";
+
+    element.style.display =
+        "flex";
+
+    element.style.alignItems =
+        "center";
+
+    element.style.justifyContent =
+        "center";
+
+    element.style.color =
+        "white";
+
+    element.style.fontSize =
+        "17px";
+
+    element.style.fontWeight =
+        "700";
+
+    element.style.fontFamily =
+        "Arial, sans-serif";
+
+    element.textContent =
+        lettre;
+
+    return element;
 }
 
-async function afficherChemin(chemin) {
-  supprimerPolylines();
+function ajouterMarkers(
+    chemins
+) {
 
-  const start = {
-    lat: 50.8466,
-    lng: 4.3528
-  };
+    supprimerMarkers();
 
-  const activite = {
-    lat: Number(chemin.activite.lat),
-    lng: Number(chemin.activite.lng)
-  };
+    const start = {
+        lat: 50.8466,
+        lng: 4.3528
+    };
 
-  const bar = {
-    lat: Number(chemin.bar.lat),
-    lng: Number(chemin.bar.lng)
-  };
+    const startElement =
+        creerMarkerElement(
+            "",
+            "#00A651"
+        );
 
-  const resto = {
-    lat: Number(chemin.resto.lat),
-    lng: Number(chemin.resto.lng)
-  };
+    const startMarker =
+        new AdvancedMarkerElement({
+            position: start,
+            map: map,
+            title:
+                "Départ : Grand-Place",
+            content:
+                startElement
+        });
 
-  console.log("START", start);
-  console.log("ACTIVITE", activite);
-  console.log("BAR", bar);
-  console.log("RESTO", resto);
+    currentMarkers.push(
+        startMarker
+    );
 
-  const request = {
-    origin: start,
-    destination: resto,
-    intermediates: [
-      activite,
-      bar
-    ],
-    travelMode: "WALKING",
-    fields: ["path"]
-  };
+    chemins.forEach(
+        (chemin, index) => {
 
-  console.log("REQUEST", request);
+            if (chemin.activite) {
 
-  try {
-    const { routes } = await Route.computeRoutes(request);
+                const activiteElement =
+                    creerMarkerElement(
+                        "A",
+                        chemin.couleur
+                    );
 
-    console.log("ROUTES", routes);
+                const markerActivite =
+                    new AdvancedMarkerElement({
+                        position: {
+                            lat: Number(
+                                chemin.activite.lat
+                            ),
+                            lng: Number(
+                                chemin.activite.lng
+                            )
+                        },
+                        map: map,
+                        title:
+                            `Chemin ${index + 1} - ` +
+                            chemin.activite.nom,
+                        content:
+                            activiteElement
+                    });
 
-    if (!routes || routes.length === 0) {
-      console.error("Aucun itinéraire trouvé.");
-      return;
+                currentMarkers.push(
+                    markerActivite
+                );
+            }
+
+            if (chemin.bar) {
+
+                const barElement =
+                    creerMarkerElement(
+                        "B",
+                        chemin.couleur
+                    );
+
+                const markerBar =
+                    new AdvancedMarkerElement({
+                        position: {
+                            lat: Number(
+                                chemin.bar.lat
+                            ),
+                            lng: Number(
+                                chemin.bar.lng
+                            )
+                        },
+                        map: map,
+                        title:
+                            `Chemin ${index + 1} - ` +
+                            chemin.bar.nom,
+                        content:
+                            barElement
+                    });
+
+                currentMarkers.push(
+                    markerBar
+                );
+            }
+
+            if (chemin.resto) {
+
+                const restaurantElement =
+                    creerMarkerElement(
+                        "C",
+                        chemin.couleur
+                    );
+
+                const markerRestaurant =
+                    new AdvancedMarkerElement({
+                        position: {
+                            lat: Number(
+                                chemin.resto.lat
+                            ),
+                            lng: Number(
+                                chemin.resto.lng
+                            )
+                        },
+                        map: map,
+                        title:
+                            `Chemin ${index + 1} - ` +
+                            chemin.resto.nom,
+                        content:
+                            restaurantElement
+                    });
+
+                currentMarkers.push(
+                    markerRestaurant
+                );
+            }
+        }
+    );
+}
+
+async function afficherChemins(
+    chemins
+) {
+
+    supprimerPolylines();
+
+    if (
+        !chemins ||
+        chemins.length === 0
+    ) {
+
+        console.error(
+            "Aucun chemin à afficher."
+        );
+
+        return;
     }
 
-    const route = routes[0];
+    const start = {
+        lat: 50.8466,
+        lng: 4.3528
+    };
 
-    console.log("ROUTE", route);
+    for (
+        let i = 0;
+        i < chemins.length;
+        i++
+    ) {
 
-    const polylines = route.createPolylines({
-      polylineOptions: {
-        strokeColor: "#FF0000",
-        strokeOpacity: 1,
-        strokeWeight: 2
+        const chemin =
+            chemins[i];
+
+        if (
+            !chemin.activite ||
+            !chemin.bar ||
+            !chemin.resto
+        ) {
+
+            console.error(
+                `Chemin ${i + 1} incomplet :`,
+                chemin
+            );
+
+            continue;
+        }
+
+        const activite = {
+            lat: Number(
+                chemin.activite.lat
+            ),
+            lng: Number(
+                chemin.activite.lng
+            )
+        };
+
+        const bar = {
+            lat: Number(
+                chemin.bar.lat
+            ),
+            lng: Number(
+                chemin.bar.lng
+            )
+        };
+
+        const resto = {
+            lat: Number(
+                chemin.resto.lat
+            ),
+            lng: Number(
+                chemin.resto.lng
+            )
+        };
+
+        const request = {
+
+            origin:
+                start,
+
+            destination:
+                resto,
+
+            intermediates: [
+                activite,
+                bar
+            ],
+
+            travelMode:
+                "WALKING",
+
+            fields: [
+                "path"
+            ]
+        };
+
+        try {
+
+            const result =
+                await Route.computeRoutes(
+                    request
+                );
+
+            if (
+                !result.routes ||
+                result.routes.length === 0
+            ) {
+
+                console.error(
+                    `Aucun itinéraire trouvé pour le chemin ${i + 1}.`
+                );
+
+                continue;
+            }
+
+            const route =
+                result.routes[0];
+
+            const polylines =
+                route.createPolylines({
+
+                    polylineOptions: {
+
+                        strokeColor:
+                            chemin.couleur,
+
+                        strokeOpacity:
+                            1,
+
+                        strokeWeight:
+                            2
+                    }
+                });
+
+            polylines.forEach(
+                polyline => {
+
+                    polyline.setMap(
+                        map
+                    );
+
+                    currentPolylines.push(
+                        polyline
+                    );
+                }
+            );
+
+        } catch (error) {
+
+            console.error(
+                `Erreur lors du calcul du chemin ${i + 1} :`,
+                error
+            );
+        }
+    }
+
+    try {
+
+        const bounds =
+            new google.maps.LatLngBounds();
+
+        bounds.extend(
+            start
+        );
+
+        chemins.forEach(
+            chemin => {
+
+                if (
+                    chemin.activite
+                ) {
+
+                    bounds.extend({
+                        lat: Number(
+                            chemin.activite.lat
+                        ),
+                        lng: Number(
+                            chemin.activite.lng
+                        )
+                    });
+                }
+
+                if (
+                    chemin.bar
+                ) {
+
+                    bounds.extend({
+                        lat: Number(
+                            chemin.bar.lat
+                        ),
+                        lng: Number(
+                            chemin.bar.lng
+                        )
+                    });
+                }
+
+                if (
+                    chemin.resto
+                ) {
+
+                    bounds.extend({
+                        lat: Number(
+                            chemin.resto.lat
+                        ),
+                        lng: Number(
+                            chemin.resto.lng
+                        )
+                    });
+                }
+            }
+        );
+
+        map.fitBounds(
+            bounds
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Erreur lors de l'ajustement de la carte :",
+            error
+        );
+    }
+}
+
+
+
+async function lancerRecherche() {
+    try {
+        const data = getFormData();
+
+        console.log("CHOIX DU FORMULAIRE :", data);
+
+        const lieux = await chargerLieux();
+
+        if (!lieux.length) {
+            console.error("Aucun lieu trouvé.");
+            return;
+        }
+
+        const chemins = genererChemins(lieux, data);
+
+        console.log("CHEMINS GÉNÉRÉS :", chemins);
+
+        if (chemins.length === 0) {
+            console.error(
+                "Impossible de générer un chemin avec les réponses du formulaire."
+            );
+            return;
+        }
+
+        ajouterMarkers(chemins);
+
+        await afficherChemins(chemins);
+
+        filterPanel.classList.remove("show");
+        mobileSearch.style.top = "5%";
+
+
+    } catch (error) {
+        console.error("Erreur lors de la recherche :", error);
+    }
+}
+
+
+
+
+
+
+
+filterButtons.forEach(button => {
+  button.addEventListener("mouseenter", () => {
+    filterButtons.forEach(otherButton => {
+      if (otherButton !== button) {
+        otherButton.style.backgroundColor = "#DBD7D7";
       }
     });
 
-    console.log("POLYLINES", polylines);
+    button.style.borderRadius = "40px";
+  });
 
-    polylines.forEach(polyline => {
-      polyline.setMap(map);
-      currentPolylines.push(polyline);
+  button.addEventListener("mouseleave", () => {
+    filterButtons.forEach(otherButton => {
+      otherButton.style.backgroundColor = "";
     });
 
-    if (route.path) {
-      const bounds = new google.maps.LatLngBounds();
-
-      route.path.forEach(point => {
-        bounds.extend(point);
-      });
-
-      map.fitBounds(bounds);
-    }
-
-  } catch (error) {
-    console.error(
-      "Erreur lors du calcul de l'itinéraire :",
-      error
-    );
-  }
-}
-
-async function lancerRecherche() {
-  try {
-    const data = getFormData();
-
-    console.log("FORM DATA", data);
-
-    const lieux = await chargerLieux();
-
-    const lieuxFiltres = filtrerLieux(
-      lieux,
-      data
-    );
-
-    console.log(
-      "LIEUX FILTRES",
-      lieuxFiltres
-    );
-
-    const chemin = genererChemin(
-      lieuxFiltres,
-      data
-    );
-
-    console.log(
-      "CHEMIN",
-      chemin
-    );
-
-    if (
-      !chemin.activite ||
-      !chemin.bar ||
-      !chemin.resto
-    ) {
-      console.error(
-        "Il manque un lieu :",
-        chemin
-      );
-
-      return;
-    }
-
-    ajouterMarkers(chemin);
-
-    await afficherChemin(chemin);
-
-  } catch (error) {
-    console.error(
-      "Erreur recherche :",
-      error
-    );
-  }
-}
-
-
-
+    button.style.borderRadius = "";
+  });
+});
