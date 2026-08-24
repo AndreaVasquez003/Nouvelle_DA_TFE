@@ -1,7 +1,15 @@
 "use strict"
 
 
+const video = document.querySelector("video");
 
+video.muted = true;
+video.setAttribute("playsinline", "");
+video.setAttribute("autoplay", "");
+
+video.play().catch(error => {
+    console.log("Lecture automatique bloquée :", error);
+});
 
 
 

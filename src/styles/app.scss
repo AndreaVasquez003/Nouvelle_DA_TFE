@@ -729,7 +729,9 @@ footer p{
     font-weight: 500;
 }
 
-
+video{
+    width: 100%;
+}
 /* ==========================================
    RESPONSIVE
 ========================================== */
@@ -1277,26 +1279,23 @@ footer p{
 
     .search-button {
         width: 100%;
-
         height: 67px;
-
         border: none;
-
         border-radius: 40px;
-
         background: #ff5757;
-
         color: white;
-
         font-size: 21px;
-
         font-weight: 400;
-
         cursor: pointer;
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 10px;
+        transition: all 1s;
+    }
+
+    .search-button:hover{
+        background: #ec5151;
     }
 
 
