@@ -193,7 +193,7 @@ main{
     .close-btn {
         position: absolute;
         top: 9px;
-        right: 5px;
+        right: 8px;
         background: white;
         border: none;
         border-radius: 50%;
@@ -682,6 +682,54 @@ footer p{
     color: #FF5B5B;
 }
 
+
+
+/******************************** POP-UP*/
+
+.lieu-popup {
+    width: 280px;
+    color: black;
+}
+
+.lieu-popup-image {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.lieu-popup-content h2 {
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.lieu-popup-description {
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: black;
+    margin: 0 0 14px;
+}
+
+.lieu-popup-info {
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 8px 0;
+}
+
+.lieu-popup-info strong {
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    color: #FF5B5B;
+    font-weight: 500;
+}
+
+
 /* ==========================================
    RESPONSIVE
 ========================================== */
@@ -712,6 +760,10 @@ footer p{
     .svg_beer {
         right: 10%;
         top: 5%;
+    }
+
+    .filter-panel{
+        gap: 18px;
     }
 }
 
@@ -766,6 +818,11 @@ footer p{
         left: 8%;
         top: 33%;
         width: 70px;
+    }
+
+    .close-btn{
+        top: 21px;
+        right: 24px;
     }
 }
 
@@ -839,6 +896,27 @@ footer p{
         right: 11%;
         bottom: 3%;
         width: 90px;
+    }
+
+    .filter-item{
+        width: 46%;
+    }
+
+    .filter-panel {
+        gap: 43px;
+    }
+
+    .filter-actions {
+        width: 56%;
+        margin-top: 42px;
+    }
+
+    .close-btn {
+        top: 44px;
+        right: 52px;
+        width: 55px;
+        height: 55px;
+        font-size: 37px;
     }
 }
 
@@ -934,6 +1012,16 @@ footer p{
     .svg_coin {
         width: 125px;
     }
+
+    .filter-item {  
+        width: 34%;
+    }
+
+    .filter-actions {
+        width: 43%;
+        margin-top: 73px;
+    }
+
 }
 
 @media(min-width: 1200px){
@@ -1043,26 +1131,18 @@ footer p{
     }
 
     .search-container {
-        display: block;
         position: absolute;
-
         top: 35px;
         left: 50%;
-
         transform: translateX(-50%);
-
         width: 70%;
-
         height: 67px;
-
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 30px;
-
         background: transparent;
-
         border-radius: 40px;
-
         z-index: 1000;
     }
 
@@ -1167,18 +1247,14 @@ footer p{
 
     .filter-subtitle {
         margin-top: 5px;
-
         color: #c8c8c8;
-
         font-family: "Manrope", sans-serif;
-
         font-size: 14px;
-
         font-weight: 400;
-
         line-height: 15px;
-
         white-space: nowrap;
+        margin-left: 15px;
+        margin-right: 15px;
     }
 
 
@@ -1468,7 +1544,7 @@ footer p{
     }
 
     .logo_Bird {
-        width: 481px;
+        width: 461px;
         top: 45%;
         left: 24%;
     }
@@ -1480,6 +1556,35 @@ footer p{
     .svg_burger {
         top: 74%;
         left: 77%;
+    }
+
+    .svg_culturel{
+        width: 203px;
+        top: 3%;
+    }
+
+    .svg_marker{
+        width: 203px;
+        top: 1%;
+    }
+
+    .svg_cocktails {
+        width: 142px;
+    }
+
+    .svg_homme {
+        width: 142px;
+        right: 25%;
+    }
+
+    .svg_culturel {
+        width: 203px;
+        top: 2%;
+    }
+
+    .svg_marker {
+        width: 142px;
+        top: 0%;
     }
 }
 

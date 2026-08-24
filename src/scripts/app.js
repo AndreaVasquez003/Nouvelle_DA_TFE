@@ -218,15 +218,16 @@ if (nextBtn) {
 
 
 
-
-
 import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 
 const API_KEY = "AIzaSyCjd6fZxCAmPN_3VX5TKNFhevLahT4MgAw";
 
+
+
 let map;
 let Route;
 let AdvancedMarkerElement;
+let infoWindow;
 
 let currentPolylines = [];
 let currentMarkers = [];
@@ -245,26 +246,17 @@ const ROUTE_COLORS = [
 ];
 
 async function initMap() {
-
     setOptions({
         key: API_KEY,
         v: "weekly"
     });
 
-    const { Map } =
-        await importLibrary("maps");
+    const { Map } = await importLibrary("maps");
+    const routesLibrary = await importLibrary("routes");
+    const markerLibrary = await importLibrary("marker");
 
-    const routesLibrary =
-        await importLibrary("routes");
-
-    Route =
-        routesLibrary.Route;
-
-    const markerLibrary =
-        await importLibrary("marker");
-
-    AdvancedMarkerElement =
-        markerLibrary.AdvancedMarkerElement;
+    Route = routesLibrary.Route;
+    AdvancedMarkerElement = markerLibrary.AdvancedMarkerElement;
 
     const start = {
         lat: 50.8466,
@@ -281,49 +273,41 @@ async function initMap() {
         }
     );
 
-    const startElement =
-        creerMarkerElement(
-            "",
-            "#00A651"
-        );
+    infoWindow = new google.maps.InfoWindow();
 
-    const startMarker =
-        new AdvancedMarkerElement({
-            position: start,
-            map: map,
-            title: "Départ : Grand-Place",
-            content: startElement
-        });
-
-    currentMarkers.push(
-        startMarker
+    const startElement = creerMarkerElement(
+        "",
+        "#00A651"
     );
+
+    const startMarker = new AdvancedMarkerElement({
+        position: start,
+        map: map,
+        title: "Départ : Grand-Place",
+        content: startElement
+    });
+
+    currentMarkers.push(startMarker);
 }
 
 initMap()
     .then(() => {
-
-        const searchButton =
-            document.querySelector(
-                ".search-button"
-            );
+        const searchButton = document.querySelector(
+            ".search-button"
+        );
 
         if (searchButton) {
-
             searchButton.addEventListener(
                 "click",
                 lancerRecherche
             );
-
         } else {
-
             console.error(
                 "Le bouton .search-button est introuvable."
             );
         }
     })
     .catch(error => {
-
         console.error(
             "Erreur lors de l'initialisation de Google Maps :",
             error
@@ -331,9 +315,7 @@ initMap()
     });
 
 function getFormData() {
-
     return {
-
         sortie:
             document.querySelector(
                 'input[name="sortie"]:checked'
@@ -362,25 +344,19 @@ function getFormData() {
 }
 
 async function chargerLieux() {
-
     try {
-
-        const response =
-            await fetch(
-                "assets/data/lieux.json"
-            );
+        const response = await fetch(
+            "assets/data/lieux.json"
+        );
 
         if (!response.ok) {
-
             throw new Error(
                 `Erreur HTTP ${response.status}`
             );
         }
 
         return await response.json();
-
     } catch (error) {
-
         console.error(
             "Erreur lors du chargement de lieux.json :",
             error
@@ -391,7 +367,6 @@ async function chargerLieux() {
 }
 
 function normaliser(valeur) {
-
     if (
         valeur === null ||
         valeur === undefined
@@ -410,7 +385,6 @@ function normaliser(valeur) {
 }
 
 function normaliserSortie(valeur) {
-
     return normaliser(valeur)
         .replace(
             "en couple",
@@ -430,7 +404,6 @@ function correspondSortie(
     lieu,
     sortie
 ) {
-
     if (
         !Array.isArray(lieu.sortie) ||
         !sortie
@@ -454,7 +427,6 @@ function correspondCategorie(
     valeurLieu,
     valeurFormulaire
 ) {
-
     if (
         valeurLieu === null ||
         valeurLieu === undefined ||
@@ -472,7 +444,6 @@ function correspondCategorie(
     if (
         Array.isArray(valeurLieu)
     ) {
-
         return valeurLieu.some(
             item =>
                 normaliser(item) ===
@@ -489,7 +460,6 @@ function correspondCategorie(
 function melangerTableau(
     tableau
 ) {
-
     const copie = [
         ...tableau
     ];
@@ -499,7 +469,6 @@ function melangerTableau(
         i > 0;
         i--
     ) {
-
         const j =
             Math.floor(
                 Math.random() *
@@ -523,7 +492,6 @@ function trouverLieux(
     preference,
     data
 ) {
-
     if (!preference) {
         return [];
     }
@@ -531,14 +499,12 @@ function trouverLieux(
     const lieuxAvecPreference =
         lieuxCategorie.filter(
             lieu => {
-
                 let valeurCategorie;
 
                 if (
                     lieu.activite !== null &&
                     lieu.activite !== undefined
                 ) {
-
                     valeurCategorie =
                         lieu.activite;
                 }
@@ -547,7 +513,6 @@ function trouverLieux(
                     lieu.bar !== null &&
                     lieu.bar !== undefined
                 ) {
-
                     valeurCategorie =
                         lieu.bar;
                 }
@@ -556,7 +521,6 @@ function trouverLieux(
                     lieu.restaurant !== null &&
                     lieu.restaurant !== undefined
                 ) {
-
                     valeurCategorie =
                         lieu.restaurant;
                 }
@@ -588,7 +552,6 @@ function trouverLieux(
     if (
         sortieEtBudget.length > 0
     ) {
-
         return melangerTableau(
             sortieEtBudget
         );
@@ -606,7 +569,6 @@ function trouverLieux(
     if (
         sortie.length > 0
     ) {
-
         return melangerTableau(
             sortie
         );
@@ -622,7 +584,6 @@ function trouverLieux(
     if (
         budget.length > 0
     ) {
-
         return melangerTableau(
             budget
         );
@@ -637,7 +598,6 @@ function genererChemins(
     lieux,
     data
 ) {
-
     const activites =
         lieux.filter(
             lieu =>
@@ -694,9 +654,7 @@ function genererChemins(
         i < nombreDeChemins;
         i++
     ) {
-
         chemins.push({
-
             activite:
                 activitesDisponibles[i],
 
@@ -721,10 +679,8 @@ function genererChemins(
 }
 
 function supprimerMarkers() {
-
     currentMarkers.forEach(
         marker => {
-
             if (marker) {
                 marker.map = null;
             }
@@ -732,13 +688,15 @@ function supprimerMarkers() {
     );
 
     currentMarkers = [];
+
+    if (infoWindow) {
+        infoWindow.close();
+    }
 }
 
 function supprimerPolylines() {
-
     currentPolylines.forEach(
         polyline => {
-
             if (polyline) {
                 polyline.setMap(null);
             }
@@ -752,7 +710,6 @@ function creerMarkerElement(
     lettre,
     couleur
 ) {
-
     const element =
         document.createElement(
             "div"
@@ -789,13 +746,16 @@ function creerMarkerElement(
         "white";
 
     element.style.fontSize =
-        "17px";
+        "16px";
 
     element.style.fontWeight =
         "700";
 
     element.style.fontFamily =
-        "Arial, sans-serif";
+        "Manrope, sans-serif";
+
+    element.style.cursor =
+        "pointer";
 
     element.textContent =
         lettre;
@@ -803,10 +763,51 @@ function creerMarkerElement(
     return element;
 }
 
+function afficherInfosLieu(
+    lieu,
+    marker
+) {
+    const contenu = `
+        <div class="lieu-popup">
+            <img
+                src="${lieu.photo}"
+                alt="${lieu.nom}"
+                class="lieu-popup-image"
+            >
+
+            <div class="lieu-popup-content">
+                <h2>${lieu.nom}</h2>
+
+                <p class="lieu-popup-description">
+                    ${lieu.description}
+                </p>
+
+                <p class="lieu-popup-info">
+                    <strong>Horaires</strong><br>
+                    ${lieu.horaire}
+                </p>
+
+                <p class="lieu-popup-info">
+                    <strong>Adresse</strong><br>
+                    ${lieu.addresse}
+                </p>
+            </div>
+        </div>
+    `;
+
+    infoWindow.setContent(
+        contenu
+    );
+
+    infoWindow.open({
+        map: map,
+        anchor: marker
+    });
+}
+
 function ajouterMarkers(
     chemins
 ) {
-
     supprimerMarkers();
 
     const start = {
@@ -857,11 +858,22 @@ function ajouterMarkers(
                         },
                         map: map,
                         title:
-                            `Chemin ${index + 1} - ` +
-                            chemin.activite.nom,
+                            `Chemin ${index + 1} - ${chemin.activite.nom}`,
                         content:
-                            activiteElement
+                            activiteElement,
+                        gmpClickable:
+                            true
                     });
+
+                markerActivite.addEventListener(
+                    "gmp-click",
+                    () => {
+                        afficherInfosLieu(
+                            chemin.activite,
+                            markerActivite
+                        );
+                    }
+                );
 
                 currentMarkers.push(
                     markerActivite
@@ -888,11 +900,22 @@ function ajouterMarkers(
                         },
                         map: map,
                         title:
-                            `Chemin ${index + 1} - ` +
-                            chemin.bar.nom,
+                            `Chemin ${index + 1} - ${chemin.bar.nom}`,
                         content:
-                            barElement
+                            barElement,
+                        gmpClickable:
+                            true
                     });
+
+                markerBar.addEventListener(
+                    "gmp-click",
+                    () => {
+                        afficherInfosLieu(
+                            chemin.bar,
+                            markerBar
+                        );
+                    }
+                );
 
                 currentMarkers.push(
                     markerBar
@@ -919,11 +942,22 @@ function ajouterMarkers(
                         },
                         map: map,
                         title:
-                            `Chemin ${index + 1} - ` +
-                            chemin.resto.nom,
+                            `Chemin ${index + 1} - ${chemin.resto.nom}`,
                         content:
-                            restaurantElement
+                            restaurantElement,
+                        gmpClickable:
+                            true
                     });
+
+                markerRestaurant.addEventListener(
+                    "gmp-click",
+                    () => {
+                        afficherInfosLieu(
+                            chemin.resto,
+                            markerRestaurant
+                        );
+                    }
+                );
 
                 currentMarkers.push(
                     markerRestaurant
@@ -936,14 +970,12 @@ function ajouterMarkers(
 async function afficherChemins(
     chemins
 ) {
-
     supprimerPolylines();
 
     if (
         !chemins ||
         chemins.length === 0
     ) {
-
         console.error(
             "Aucun chemin à afficher."
         );
@@ -961,7 +993,6 @@ async function afficherChemins(
         i < chemins.length;
         i++
     ) {
-
         const chemin =
             chemins[i];
 
@@ -970,7 +1001,6 @@ async function afficherChemins(
             !chemin.bar ||
             !chemin.resto
         ) {
-
             console.error(
                 `Chemin ${i + 1} incomplet :`,
                 chemin
@@ -1007,7 +1037,6 @@ async function afficherChemins(
         };
 
         const request = {
-
             origin:
                 start,
 
@@ -1028,7 +1057,6 @@ async function afficherChemins(
         };
 
         try {
-
             const result =
                 await Route.computeRoutes(
                     request
@@ -1038,7 +1066,6 @@ async function afficherChemins(
                 !result.routes ||
                 result.routes.length === 0
             ) {
-
                 console.error(
                     `Aucun itinéraire trouvé pour le chemin ${i + 1}.`
                 );
@@ -1051,9 +1078,7 @@ async function afficherChemins(
 
             const polylines =
                 route.createPolylines({
-
                     polylineOptions: {
-
                         strokeColor:
                             chemin.couleur,
 
@@ -1067,7 +1092,6 @@ async function afficherChemins(
 
             polylines.forEach(
                 polyline => {
-
                     polyline.setMap(
                         map
                     );
@@ -1077,9 +1101,7 @@ async function afficherChemins(
                     );
                 }
             );
-
         } catch (error) {
-
             console.error(
                 `Erreur lors du calcul du chemin ${i + 1} :`,
                 error
@@ -1088,7 +1110,6 @@ async function afficherChemins(
     }
 
     try {
-
         const bounds =
             new google.maps.LatLngBounds();
 
@@ -1102,7 +1123,6 @@ async function afficherChemins(
                 if (
                     chemin.activite
                 ) {
-
                     bounds.extend({
                         lat: Number(
                             chemin.activite.lat
@@ -1116,7 +1136,6 @@ async function afficherChemins(
                 if (
                     chemin.bar
                 ) {
-
                     bounds.extend({
                         lat: Number(
                             chemin.bar.lat
@@ -1130,7 +1149,6 @@ async function afficherChemins(
                 if (
                     chemin.resto
                 ) {
-
                     bounds.extend({
                         lat: Number(
                             chemin.resto.lat
@@ -1146,9 +1164,7 @@ async function afficherChemins(
         map.fitBounds(
             bounds
         );
-
     } catch (error) {
-
         console.error(
             "Erreur lors de l'ajustement de la carte :",
             error
@@ -1156,44 +1172,72 @@ async function afficherChemins(
     }
 }
 
-
-
 async function lancerRecherche() {
     try {
-        const data = getFormData();
+        const data =
+            getFormData();
 
-        console.log("CHOIX DU FORMULAIRE :", data);
+        console.log(
+            "CHOIX DU FORMULAIRE :",
+            data
+        );
 
-        const lieux = await chargerLieux();
+        const lieux =
+            await chargerLieux();
 
         if (!lieux.length) {
-            console.error("Aucun lieu trouvé.");
+            console.error(
+                "Aucun lieu trouvé."
+            );
+
             return;
         }
 
-        const chemins = genererChemins(lieux, data);
+        const chemins =
+            genererChemins(
+                lieux,
+                data
+            );
 
-        console.log("CHEMINS GÉNÉRÉS :", chemins);
+        console.log(
+            "CHEMINS GÉNÉRÉS :",
+            chemins
+        );
 
-        if (chemins.length === 0) {
+        if (
+            chemins.length === 0
+        ) {
             console.error(
                 "Impossible de générer un chemin avec les réponses du formulaire."
             );
+
             return;
         }
 
-        ajouterMarkers(chemins);
+        ajouterMarkers(
+            chemins
+        );
 
-        await afficherChemins(chemins);
+        await afficherChemins(
+            chemins
+        );
 
-        filterPanel.classList.remove("show");
-        mobileSearch.style.top = "5%";
+        filterPanel.classList.remove(
+            "show"
+        );
 
+        mobileSearch.style.top =
+            "5%";
 
     } catch (error) {
-        console.error("Erreur lors de la recherche :", error);
+        console.error(
+            "Erreur lors de la recherche :",
+            error
+        );
     }
 }
+
+
 
 
 
@@ -1218,5 +1262,109 @@ filterButtons.forEach(button => {
     });
 
     button.style.borderRadius = "";
+  });
+});
+
+
+
+
+
+
+
+import { gsap } from "gsap";
+    
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
+gsap.registerPlugin(DrawSVGPlugin,ScrollTrigger,ScrollToPlugin);
+
+
+window.onmousemove = function(){
+
+  if (window.innerWidth < 1200) return;
+
+  var abs =window.event.clientX
+  var ord =window.event.clientY
+
+  var abs2 =((window.event.clientX/window.innerWidth)*30)-10;
+  var ord2 =((window.event.clientY/window.innerHeight)*30)-10; 
+
+  console.log(abs2);
+ 
+    gsap.to(".svg_cocktails", {x:abs2, y:ord2});
+    gsap.to(".svg_homme", {x:-abs2, y:-ord2});    
+    gsap.to(".svg_culturel", {x:abs2, y:ord2});
+    gsap.to(".svg_marker", {x:-abs2, y:-ord2});
+    gsap.to(".svg_burger", {x:-abs2, y:-ord2});
+    gsap.to(".svg_beer", {x:abs2, y:ord2});
+    gsap.to(".svg_coin", {x:-abs2, y:-ord2});
+};
+
+
+const mm = gsap.matchMedia();
+
+mm.add("(max-width: 1199px)", () => {
+  gsap.to(".svg_cocktails", {
+        x: 10,
+        y: 10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_homme", {
+        x: -10,
+        y: -10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_culturel", {
+        x: -10,
+        y: -10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_burger", {
+        x: 10,
+        y: 10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_marker", {
+        x: -10,
+        y: -10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_beer", {
+        x: 10,
+        y: 10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+  });
+
+    gsap.to(".svg_coin", {
+        x: 10,
+        y: 10,
+        duration: 2,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
   });
 });
