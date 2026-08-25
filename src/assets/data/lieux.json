@@ -11,7 +11,7 @@
     "bar": null,
     "activite": "divertissement",
     "sortie": ["amis", "famille", "seul", "couple"],
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
     "lat": 50.84590998064732,
     "lng": 4.3506343367253075
   },
@@ -237,7 +237,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.8432661514094,
     "lng": 4.358534221422115
@@ -279,7 +279,7 @@
     "lng": 4.359558219950466
   },
   {
-    "description": "Magasin préfré qui propose des grandes maison de coutures .",
+    "description": "Magasin préféré qui propose des grandes maison de coutures .",
     "horaire": "Lundi-Samedi: 11h-19h / Dimanche: fermé",
     "addresse":"Rue de Namur 68, 1000 Bruxelles",
     "photo": "assets/images/SmetStore.webp",
@@ -291,7 +291,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.839638663139276,
     "lng": 4.360825036995024
@@ -309,7 +309,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.839702439201055,
     "lng": 4.3602508221092675
@@ -363,7 +363,7 @@
     "activite": "divertissement",
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.83587506688513,
     "lng": 4.355133808878271
@@ -417,7 +417,7 @@
 
     "sortie": ["amis", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.837509091996054,
     "lng": 4.353991767402225
@@ -471,7 +471,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.82078090567241,
     "lng": 4.361106750693734
@@ -489,7 +489,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.81941115557895,
     "lng": 4.3614897671621
@@ -634,7 +634,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.82952678560065,
     "lng": 4.370418821924423
@@ -687,7 +687,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.817152551566224,
     "lng": 4.372179885390608
@@ -1389,7 +1389,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.81167849998672,
     "lng": 4.368140348015374
@@ -1408,7 +1408,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.848101228148046,
     "lng": 4.353907728548725
@@ -1444,7 +1444,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": ["grand","moyen","petit"],
+    "budget": ["grand","moyen"],
 
     "lat": 50.825460777988624,
     "lng": 4.358475415828113
@@ -1498,7 +1498,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "petit",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.80810247142362,
     "lng": 4.384310548159869
@@ -1516,7 +1516,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "petit",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.82530279559819,
     "lng": 4.36021386351716
@@ -1534,7 +1534,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "petit",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.82524102740888,
     "lng": 4.328244353816088
@@ -1552,7 +1552,7 @@
 
     "sortie": ["amis", "famille", "seul", "couple"],
 
-    "budget": "petit",
+    "budget": ["grand","moyen","petit"],
 
     "lat": 50.83073517179252,
     "lng": 4.332618966168591

@@ -152,10 +152,22 @@ filterItems.forEach(filterItem => {
 });
 
 
+
+
+
+
+
 const filterItems2 = document.querySelectorAll(".filter-item");
 const nextBtn = document.querySelector(".next-btn");
+const clearBtn = document.querySelector(".clear-btn");
 
 let currentIndex = 0;
+
+document.querySelectorAll(".filter-title").forEach(title => {
+    title.dataset.initialText = title.textContent;
+    title.dataset.initialColor = getComputedStyle(title).color;
+    title.dataset.initialOpacity = getComputedStyle(title).opacity;
+});
 
 function passerEnRecherche() {
     nextBtn.textContent = "Recherche";
@@ -171,9 +183,28 @@ function suivant() {
     }
 
     filterItems2[currentIndex].classList.remove("open");
+
     currentIndex++;
 
     filterItems2[currentIndex].classList.add("open");
+}
+
+function remettreEnSuivant() {
+    nextBtn.textContent = "Suivant";
+    nextBtn.classList.remove("search-mode");
+
+    nextBtn.removeEventListener("click", lancerRecherche);
+    nextBtn.addEventListener("click", suivant);
+
+    filterItems2.forEach(filterItem => {
+        filterItem.classList.remove("open");
+    });
+
+    currentIndex = 0;
+
+    if (filterItems2.length > 0) {
+        filterItems2[0].classList.add("open");
+    }
 }
 
 if (filterItems2.length > 0) {
@@ -187,6 +218,26 @@ filterItems2.forEach((filterItem, index) => {
 
     options.forEach(option => {
         option.addEventListener("change", () => {
+            const title = filterItem.querySelector(".filter-title");
+
+            const text = option
+                .closest(".option")
+                .querySelector("span").textContent;
+
+            title.textContent = text;
+
+            title.style.setProperty(
+                "color",
+                "#97D643",
+                "important"
+            );
+
+            title.style.setProperty(
+                "opacity",
+                "1",
+                "important"
+            );
+
             if (index === filterItems2.length - 1) {
                 passerEnRecherche();
             }
@@ -196,6 +247,39 @@ filterItems2.forEach((filterItem, index) => {
 
 if (nextBtn) {
     nextBtn.addEventListener("click", suivant);
+}
+
+if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+
+        document.querySelectorAll(
+            "input[type='radio']"
+        ).forEach(input => {
+            input.checked = false;
+        });
+
+        document.querySelectorAll(
+            ".filter-title"
+        ).forEach(title => {
+
+            title.textContent =
+                title.dataset.initialText;
+
+            title.style.setProperty(
+                "color",
+                title.dataset.initialColor,
+                "important"
+            );
+
+            title.style.setProperty(
+                "opacity",
+                title.dataset.initialOpacity,
+                "important"
+            );
+        });
+
+        remettreEnSuivant();
+    });
 }
 
 
@@ -220,7 +304,6 @@ import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 const API_KEY = "AIzaSyCjd6fZxCAmPN_3VX5TKNFhevLahT4MgAw";
 
 
-
 let map;
 let Route;
 let AdvancedMarkerElement;
@@ -228,6 +311,7 @@ let infoWindow;
 
 let currentPolylines = [];
 let currentMarkers = [];
+let selectedPathIndex = null;
 
 const ROUTE_COLORS = [
     "#FF0000",
@@ -701,6 +785,7 @@ function supprimerPolylines() {
     );
 
     currentPolylines = [];
+    selectedPathIndex = null;
 }
 
 function creerMarkerElement(
@@ -862,6 +947,9 @@ function ajouterMarkers(
                             true
                     });
 
+                markerActivite.cheminIndex =
+                    index;
+
                 markerActivite.addEventListener(
                     "gmp-click",
                     () => {
@@ -903,6 +991,9 @@ function ajouterMarkers(
                         gmpClickable:
                             true
                     });
+
+                markerBar.cheminIndex =
+                    index;
 
                 markerBar.addEventListener(
                     "gmp-click",
@@ -946,6 +1037,9 @@ function ajouterMarkers(
                             true
                     });
 
+                markerRestaurant.cheminIndex =
+                    index;
+
                 markerRestaurant.addEventListener(
                     "gmp-click",
                     () => {
@@ -963,6 +1057,70 @@ function ajouterMarkers(
         }
     );
 }
+
+
+
+
+function afficherResumeChemin(chemin) {
+    const resume = document.getElementById("resumeChemin");
+
+    const resumeActivite = document.getElementById("resumeActivite");
+    const resumeActiviteAdresse = document.getElementById("resumeActiviteAdresse");
+    const resumeActivitePhoto = document.getElementById("resumeActivitePhoto");
+
+    const resumeBar = document.getElementById("resumeBar");
+    const resumeBarAdresse = document.getElementById("resumeBarAdresse");
+    const resumeBarPhoto = document.getElementById("resumeBarPhoto");
+
+    const resumeRestaurant = document.getElementById("resumeRestaurant");
+    const resumeRestaurantAdresse = document.getElementById("resumeRestaurantAdresse");
+    const resumeRestaurantPhoto = document.getElementById("resumeRestaurantPhoto");
+
+    if (!resume) {
+        return;
+    }
+
+    resumeActivite.textContent =
+        chemin.activite?.nom || "";
+
+    resumeActiviteAdresse.textContent =
+        chemin.activite?.addresse || "";
+
+    resumeActivitePhoto.src =
+        chemin.activite?.photo || "";
+
+    resumeActivitePhoto.alt =
+        chemin.activite?.nom || "";
+
+    resumeBar.textContent =
+        chemin.bar?.nom || "";
+
+    resumeBarAdresse.textContent =
+        chemin.bar?.addresse || "";
+
+    resumeBarPhoto.src =
+        chemin.bar?.photo || "";
+
+    resumeBarPhoto.alt =
+        chemin.bar?.nom || "";
+
+    resumeRestaurant.textContent =
+        chemin.resto?.nom || "";
+
+    resumeRestaurantAdresse.textContent =
+        chemin.resto?.addresse || "";
+
+    resumeRestaurantPhoto.src =
+        chemin.resto?.photo || "";
+
+    resumeRestaurantPhoto.alt =
+        chemin.resto?.nom || "";
+
+    resume.classList.add("show");
+}
+
+
+
 
 async function afficherChemins(
     chemins
@@ -1083,14 +1241,67 @@ async function afficherChemins(
                             1,
 
                         strokeWeight:
-                            2
+                            2,
+
+                        clickable:
+                            true
                     }
                 });
 
             polylines.forEach(
                 polyline => {
+
                     polyline.setMap(
                         map
+                    );
+
+                    polyline.cheminIndex =
+                        i;
+
+                    polyline.addListener(
+                        "click",
+                        () => {
+                            selectedPathIndex =
+                                i;
+
+                            currentPolylines.forEach(
+                                autrePolyline => {
+                                    if (
+                                        autrePolyline.cheminIndex ===
+                                        selectedPathIndex
+                                    ) {
+                                        autrePolyline.setMap(
+                                            map
+                                        );
+                                    } else {
+                                        autrePolyline.setMap(
+                                            null
+                                        );
+                                    }
+                                }
+                            );
+
+                            currentMarkers.forEach(
+                                marker => {
+                                    if (
+                                        marker.cheminIndex ===
+                                            undefined ||
+                                        marker.cheminIndex ===
+                                            selectedPathIndex
+                                    ) {
+                                        marker.map =
+                                            map;
+                                    } else {
+                                        marker.map =
+                                            null;
+                                    }
+                                }
+                            );
+
+                            afficherResumeChemin(
+                                chemins[i]
+                            );
+                        }
                     );
 
                     currentPolylines.push(
@@ -1239,9 +1450,6 @@ async function lancerRecherche() {
 
 
 
-
-
-
 filterButtons.forEach(button => {
   button.addEventListener("mouseenter", () => {
     filterButtons.forEach(otherButton => {
@@ -1263,6 +1471,34 @@ filterButtons.forEach(button => {
 });
 
 
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        const fermerResume =
+            document.getElementById(
+                "fermerResume"
+            );
+
+        const resume =
+            document.getElementById(
+                "resumeChemin"
+            );
+
+        if (
+            fermerResume &&
+            resume
+        ) {
+            fermerResume.addEventListener(
+                "click",
+                () => {
+                    resume.classList.remove(
+                        "show"
+                    );
+                }
+            );
+        }
+    }
+);
 
 
 
@@ -1296,6 +1532,8 @@ window.onmousemove = function(){
     gsap.to(".svg_burger", {x:-abs2, y:-ord2});
     gsap.to(".svg_beer", {x:abs2, y:ord2});
     gsap.to(".svg_coin", {x:-abs2, y:-ord2});
+    gsap.to(".logo_MapsBird", {x:-abs2, y:-ord2});
+    gsap.to(".logo_Maps", {x:abs2, y:ord2});
 };
 
 
@@ -1366,6 +1604,35 @@ mm.add("(max-width: 1199px)", () => {
   });
 });
 
+
+
+
+
+document.querySelectorAll('.filter-container').forEach(container => {
+    const title = container.querySelector('.filter-title');
+    const options = container.querySelectorAll('input[type="radio"]');
+
+    options.forEach(option => {
+        option.addEventListener('change', () => {
+            const text = option.closest('.option').querySelector('span').textContent;
+            title.textContent = text;
+            title.style.color = "#97D643";
+        });
+    });
+});
+
+document.querySelectorAll('.filter-item').forEach(container => {
+    const title2 = container.querySelector('.filter-title');
+    const options2 = container.querySelectorAll('input[type="radio"]');
+
+    options2.forEach(option => {
+        option.addEventListener('change', () => {
+            const text = option.closest('.option').querySelector('span').textContent;
+            title2.textContent = text;
+            title2.style.color = "#97D643";
+        });
+    });
+});
 
 
 

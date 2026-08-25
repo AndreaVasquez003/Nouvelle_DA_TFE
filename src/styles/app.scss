@@ -20,11 +20,39 @@ header{
 a{
   font-family: "Manrope", sans-serif;
   font-weight: 500;
-  font-size: 25px;
+  font-size: 22px;
     text-decoration: none;
     color:#FF5B5B;
     margin-bottom: 9px;
 }
+
+.a--modif{
+    position: fixed;
+    right: 4%;
+    margin-bottom: 0px;
+}
+
+.svg_BirdPoint_Anim{
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    stroke-linecap: round;
+    animation: stroke-anim2 3s ease-out forwards;
+}
+
+.logo_Bird_Anim{
+    stroke-dasharray: 1750;
+    stroke-dashoffset: 1750;
+    stroke-linecap: round;
+    animation: stroke-anim2 1s ease-in 0.2s forwards ;
+}
+
+@keyframes stroke-anim2{
+
+    to{
+        stroke-dashoffset: 0;
+    }
+}
+
 
 main{
     overflow: hidden;
@@ -517,6 +545,27 @@ position: relative;
     width: 44%;
 }
 
+.logo_Maps_Anim{
+    stroke-dasharray: 350;
+    stroke-dashoffset: 350;
+    stroke-linecap: round;
+    animation: stroke-anim 2.7s ease-out forwards;
+}
+
+.logo_MapsBird_Anim{
+    stroke-dasharray: 1550;
+    stroke-dashoffset: 1550;
+    stroke-linecap: round;
+    animation: stroke-anim 1s ease-in  0.2s forwards;
+}
+
+@keyframes stroke-anim{
+
+    to{
+        stroke-dashoffset: 0;
+    }
+}
+
 .container_blocTxt{
     height:  945vh;
     overflow: hidden;
@@ -528,7 +577,7 @@ position: relative;
 .BlocTxt_1{
     grid-column: 2/4;
     grid-row: 2/3;
-    background-color: #9acb58;
+
 }
 
 .BlocTxt_1 p{
@@ -541,7 +590,7 @@ position: relative;
 .BlocTxt_2{
     grid-column: 2/4;
     grid-row: 4/5;
-    background-color: #9acb58;
+
 }
 
 .BlocTxt_2 p{
@@ -554,7 +603,7 @@ position: relative;
 .BlocTxt_3{
     grid-column: 2/4;
     grid-row: 6/7;
-    background-color: #9acb58;
+
     display: flex;
     flex-direction: column;
     gap: 35px;
@@ -577,7 +626,6 @@ position: relative;
 .BlocTxt_4{
     grid-column: 2/4;
     grid-row: 7/8;
-    background-color: #9acb58;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -586,7 +634,6 @@ position: relative;
 .BlocTxt_5{
     grid-column: 2/4;
     grid-row: 9/10;
-    background-color: #9acb58;
     display: flex;
     flex-direction: column;
     gap: 35px;
@@ -609,7 +656,6 @@ position: relative;
 .BlocTxt_6{
     grid-column: 2/4;
     grid-row: 11/12;
-    background-color: #9acb58;
 }
 
 .BlocTxt_6 p{
@@ -622,7 +668,6 @@ position: relative;
 .BlocTxt_7{
     grid-column: 2/4;
     grid-row: 12/13;
-    background-color: #9acb58;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -641,7 +686,6 @@ position: relative;
 .BlocTxt_8{
     grid-column: 2/4;
     grid-row: 2/4;
-    background-color: #9acb58;
     display: flex;
     flex-direction: column;
     gap: 35px;
@@ -731,7 +775,131 @@ footer p{
 
 video{
     width: 100%;
+    height: auto;
 }
+
+
+/*************************** Résumé du chemin*/
+
+.resume-chemin {
+    position: absolute;
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: 370px;
+    padding: 18px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s ease;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.resume-chemin.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.resume-chemin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.resume-chemin-header h2 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: black;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+}
+
+.resume-chemin-header button {
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.resume-etape {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.resume-numero {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #FF5B5B;
+}
+
+.resume-type {
+    display: block;
+    font-size: 12px;
+    opacity: 0.5;
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.TitreResume {
+    margin: 3px 0 0;
+    font-size: 14px;
+    line-height: 1.3;
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+}
+
+// .TitreResume--modif {
+//     color: #97D643;
+// }
+
+#depart{
+    color: #97D643;
+    opacity: 2;
+}
+
+.addresse {
+    margin: 3px 0 0;
+    font-size: 11px;
+    line-height: 1.3;
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    color: black;
+}
+
+.resume-photo {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin: 6px 0;
+}
+
+
 /* ==========================================
    RESPONSIVE
 ========================================== */
@@ -1024,6 +1192,9 @@ video{
         margin-top: 73px;
     }
 
+    a{
+        margin-bottom: 9px;
+    }
 }
 
 @media(min-width: 1200px){
@@ -1423,6 +1594,104 @@ video{
 
         accent-color: #9acb58;
         display: none;
+    }
+
+    .resume-chemin {
+        position: absolute;
+        top: 50%;
+        right: 30px;
+        left: auto;
+        bottom: auto;
+        width: 320px;
+        padding: 24px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        transform: translateY(-50%) translateX(120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.4s ease;
+        z-index: 1000;
+        box-sizing: border-box;
+    }
+
+    .resume-chemin.show {
+        transform: translateY(-50%) translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .resume-chemin-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .resume-chemin-header h2 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-weight: 600;
+        color: black;
+    }
+
+    .resume-chemin-header button {
+        border: none;
+        background: none;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .resume-etape {
+        display: flex;
+        align-items: start;
+        gap: 15px;
+        position: relative;
+        margin-bottom: 20px;
+        width: auto;
+    }
+
+    .resume-numero {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 50%;
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        border: 1px solid #FF5B5B;
+    }
+
+    .resume-type {
+        font-size: 12px;
+        opacity: 0.5;
+        font-family: "Manrope", sans-serif;
+        font-weight: 600;
+    }
+
+    .TitreResume {
+        margin: 3px 0 0;
+        font-size: 16px;
+        font-family: "Manrope", sans-serif;
+        font-weight: 600;
+    }
+
+    .addresse {
+        font-size: 13px;
+        font-family: "Manrope", sans-serif;
+        font-weight: 400;
+    }
+
+    .resume-photo {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+        margin: 8px 0;
     }
 
 }
