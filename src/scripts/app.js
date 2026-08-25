@@ -1,17 +1,6 @@
 "use strict"
 
 
-const video = document.querySelector("video");
-
-video.muted = true;
-video.setAttribute("playsinline", "");
-video.setAttribute("autoplay", "");
-
-video.play().catch(error => {
-    console.log("Lecture automatique bloquée :", error);
-});
-
-
 
 
 const barMobile = document.querySelector(".search-barMobile");
@@ -1376,3 +1365,8 @@ mm.add("(max-width: 1199px)", () => {
         yoyo: true
   });
 });
+
+
+
+
+
