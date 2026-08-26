@@ -430,7 +430,7 @@ function getFormData() {
 async function chargerLieux() {
     try {
         const response = await fetch(
-            "./assets/data/lieux.json"
+            "assets/data/lieux.json"
         );
 
         if (!response.ok) {
