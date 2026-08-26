@@ -3,25 +3,25 @@
 
 
 
-const barMobile = document.querySelector(".search-barMobile");
-const filterPanel = document.getElementById("filterPanel");
-const closeBtn = document.querySelector(".close-btn");
-const mobileSearch = document.querySelector(".mobile-search");
+const barMobile = document.querySelector(".search_barMobile");
+const filterTableau = document.getElementById("filterTableau");
+const closeBtn = document.querySelector(".close_btn");
+const mobileSearch = document.querySelector(".mobile_search");
 
-if (barMobile && filterPanel) {
+if (barMobile && filterTableau) {
     barMobile.addEventListener("click", () => {
-        filterPanel.classList.add("show");
+        filterTableau.classList.add("show");
     });
 }
 
-if (closeBtn && filterPanel) {
+if (closeBtn && filterTableau) {
     closeBtn.addEventListener("click", () => {
-        filterPanel.classList.remove("show");
+        filterTableau.classList.remove("show");
     });
 }
 
 const filterButtons =
-    document.querySelectorAll(".filter-button");
+    document.querySelectorAll(".filtre_button");
 
 const dropdowns =
     document.querySelectorAll(".dropdown");
@@ -33,7 +33,7 @@ filterButtons.forEach(button => {
         event.stopPropagation();
 
         const filterContainer =
-            button.closest(".filter-container");
+            button.closest(".container_filtre");
 
         if (!filterContainer) {
             return;
@@ -76,19 +76,19 @@ document.addEventListener("click", () => {
 });
 
 const filterItems =
-    document.querySelectorAll(".filter-item");
+    document.querySelectorAll(".filtre_item");
 
 filterItems.forEach(filterItem => {
 
     const button =
-        filterItem.querySelector(".mobile-filter-btn");
+        filterItem.querySelector(".mobile_filtreBtn");
 
     const subtitle =
-        filterItem.querySelector(".filter-subtitle");
+        filterItem.querySelector(".filtre_SousTitre");
 
     const options =
         filterItem.querySelectorAll(
-            '.option input[type="radio"]'
+            '.choix input[type="radio"]'
         );
 
     if (!button || !subtitle) {
@@ -105,7 +105,7 @@ filterItems.forEach(filterItem => {
             item.classList.remove("open");
 
             const itemSubtitle =
-                item.querySelector(".filter-subtitle");
+                item.querySelector(".filtre_SousTitre");
 
             if (itemSubtitle) {
 
@@ -127,12 +127,12 @@ filterItems.forEach(filterItem => {
         }
     });
 
-    options.forEach(option => {
+    options.forEach(choix => {
 
-        option.addEventListener("change", () => {
+        choix.addEventListener("change", () => {
 
             const optionContainer =
-                option.closest(".option");
+                choix.closest(".choix");
 
             if (!optionContainer) {
                 return;
@@ -157,13 +157,13 @@ filterItems.forEach(filterItem => {
 
 
 
-const filterItems2 = document.querySelectorAll(".filter-item");
-const nextBtn = document.querySelector(".next-btn");
-const clearBtn = document.querySelector(".clear-btn");
+const filterItems2 = document.querySelectorAll(".filtre_item");
+const nextBtn = document.querySelector(".next_btn");
+const clearBtn = document.querySelector(".clear_btn");
 
 let currentIndex = 0;
 
-document.querySelectorAll(".filter-title").forEach(title => {
+document.querySelectorAll(".filtre_titre").forEach(title => {
     title.dataset.initialText = title.textContent;
     title.dataset.initialColor = getComputedStyle(title).color;
     title.dataset.initialOpacity = getComputedStyle(title).opacity;
@@ -213,15 +213,15 @@ if (filterItems2.length > 0) {
 
 filterItems2.forEach((filterItem, index) => {
     const options = filterItem.querySelectorAll(
-        '.option input[type="radio"]'
+        '.choix input[type="radio"]'
     );
 
-    options.forEach(option => {
-        option.addEventListener("change", () => {
-            const title = filterItem.querySelector(".filter-title");
+    options.forEach(choix => {
+        choix.addEventListener("change", () => {
+            const title = filterItem.querySelector(".filtre_titre");
 
-            const text = option
-                .closest(".option")
+            const text = choix
+                .closest(".choix")
                 .querySelector("span").textContent;
 
             title.textContent = text;
@@ -259,7 +259,7 @@ if (clearBtn) {
         });
 
         document.querySelectorAll(
-            ".filter-title"
+            ".filtre_titre"
         ).forEach(title => {
 
             title.textContent =
@@ -373,20 +373,42 @@ async function initMap() {
 
 initMap()
     .then(() => {
-        const searchButton = document.querySelector(
-            ".search-button"
-        );
+        const searchButton = document.querySelector(".search_button");
+        const erreurPopup = document.querySelector("#erreurPopup");
+        const erreurPopupClose = document.querySelector("#erreurPopupClose");
 
         if (searchButton) {
-            searchButton.addEventListener(
-                "click",
-                lancerRecherche
-            );
+            searchButton.addEventListener("click", () => {
+                const data = getFormData();
+
+                const preferences = [
+                    data.sortie,
+                    data.budget,
+                    data.activite,
+                    data.restaurant,
+                    data.bar
+                ];
+
+                if (preferences.some(preference => !preference)) {
+                    erreurPopup.classList.add("active");
+                    return;
+                }
+
+                lancerRecherche();
+            });
         } else {
-            console.error(
-                "Le bouton .search-button est introuvable."
-            );
+            console.error("Le bouton .search_button est introuvable.");
         }
+
+        erreurPopupClose.addEventListener("click", () => {
+            erreurPopup.classList.remove("active");
+        });
+
+        erreurPopup.addEventListener("click", (event) => {
+            if (event.target === erreurPopup) {
+                erreurPopup.classList.remove("active");
+            }
+        });
     })
     .catch(error => {
         console.error(
@@ -397,30 +419,11 @@ initMap()
 
 function getFormData() {
     return {
-        sortie:
-            document.querySelector(
-                'input[name="sortie"]:checked'
-            )?.value,
-
-        budget:
-            document.querySelector(
-                'input[name="budget"]:checked'
-            )?.value,
-
-        activite:
-            document.querySelector(
-                'input[name="activite"]:checked'
-            )?.value,
-
-        restaurant:
-            document.querySelector(
-                'input[name="restaurant"]:checked'
-            )?.value,
-
-        bar:
-            document.querySelector(
-                'input[name="bar"]:checked'
-            )?.value
+        sortie: document.querySelector('input[name="sortie"]:checked')?.value,
+        budget: document.querySelector('input[name="budget"]:checked')?.value,
+        activite: document.querySelector('input[name="activite"]:checked')?.value,
+        restaurant: document.querySelector('input[name="restaurant"]:checked')?.value,
+        bar: document.querySelector('input[name="bar"]:checked')?.value
     };
 }
 
@@ -1430,7 +1433,7 @@ async function lancerRecherche() {
             chemins
         );
 
-        filterPanel.classList.remove(
+        filterTableau.classList.remove(
             "show"
         );
 
@@ -1608,26 +1611,70 @@ mm.add("(max-width: 1199px)", () => {
 
 
 
-document.querySelectorAll('.filter-container').forEach(container => {
-    const title = container.querySelector('.filter-title');
+gsap.fromTo(".BlocTxt_2", {opacity:0 , x: 1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_2",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_3", {opacity:0 , x: -1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_3",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_4", {opacity:0 , x: 1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_4",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_5", {opacity:0 , x: -1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_5",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_6", {opacity:0 , x: 1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_6",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_7", {opacity:0 , x: -1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_7",
+    start: "top 87%",
+  }
+});
+
+gsap.fromTo(".BlocTxt_8", {opacity:0 , x: 1000},{opacity: 1, duration: 1, x: 0,   ease:"expo.out", scrollTrigger:{
+    trigger: ".BlocTxt_8",
+    start: "top 87%",
+  }
+});
+
+
+
+document.querySelectorAll('.container_filtre').forEach(container => {
+    const title = container.querySelector('.filtre_titre');
     const options = container.querySelectorAll('input[type="radio"]');
 
-    options.forEach(option => {
-        option.addEventListener('change', () => {
-            const text = option.closest('.option').querySelector('span').textContent;
+    options.forEach(choix => {
+        choix.addEventListener('change', () => {
+            const text = choix.closest('.choix').querySelector('span').textContent;
             title.textContent = text;
             title.style.color = "#97D643";
         });
     });
 });
 
-document.querySelectorAll('.filter-item').forEach(container => {
-    const title2 = container.querySelector('.filter-title');
+document.querySelectorAll('.filtre_item').forEach(container => {
+    const title2 = container.querySelector('.filtre_titre');
     const options2 = container.querySelectorAll('input[type="radio"]');
 
-    options2.forEach(option => {
-        option.addEventListener('change', () => {
-            const text = option.closest('.option').querySelector('span').textContent;
+    options2.forEach(choix => {
+        choix.addEventListener('change', () => {
+            const text = choix.closest('.choix').querySelector('span').textContent;
             title2.textContent = text;
             title2.style.color = "#97D643";
         });

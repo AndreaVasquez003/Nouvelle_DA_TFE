@@ -157,11 +157,11 @@ main{
         height: 100%;
     }
 
-    .search-container {
+    .container_search {
         display: none;
     }
 
-    .mobile-search {
+    .mobile_search {
         display: block;
         position: absolute;
         top: 50%;
@@ -179,7 +179,7 @@ main{
         justify-content: center;
     }
 
-    .search-barMobile{
+    .search_barMobile{
         font-family: "Manrope", sans-serif;
         font-size: 16px;
         font-weight: 400;
@@ -192,7 +192,7 @@ main{
     }
 
 
-    .filter-panel {
+    .filter_tableau {
         position: fixed;
         top: 0;
         left: 0;
@@ -208,7 +208,7 @@ main{
         gap: 10px;
     }
 
-    .filter-panel.show {
+    .filter_tableau.show {
         display: flex;
         animation: fadeIn 0.3s ease-in-out;
     }
@@ -218,7 +218,7 @@ main{
         to { opacity: 1; transform: translateY(0); }
     }
 
-    .close-btn {
+    .close_btn {
         position: absolute;
         top: 9px;
         right: 8px;
@@ -234,28 +234,15 @@ main{
         font-size: 25px;
     }
 
-    // .filter-item {
-    //     width: 76%;
-    //     background: white;
-    //     border-radius: 40px;
-    //     padding: 15px 20px;
-    //     margin: 10px 0;
-    //     display: flex;
-    //     justify-content: space-between;
-    //     align-items: center;
-    //     height: 39px;
-    //     position: relative;
-        
-    // }
 
-    .filter-actions {
+    .filtre_MobileBtn {
         display: flex;
         justify-content: space-between;
         width: 84%;
         margin-top: 10px;
     }
 
-    .clear-btn {
+    .clear_btn{
         border: 1px solid red;
         color: black;
         background: white;
@@ -267,7 +254,7 @@ main{
         font-weight: 400;
     }
 
-    .next-btn {
+    .next_btn {
         border: 1px solid #9acb58;
         color: black;
         background: white;
@@ -280,7 +267,7 @@ main{
         transition: background-color 0.2s ease;
     }
 
-    .next-btn.search-mode {
+    .next_btn.search-mode {
         background-color: #9acb58;;
         color: white;
         font-family: "Manrope", sans-serif;
@@ -288,11 +275,8 @@ main{
         font-weight: 400;
     }
 
-        /* ========================================
-    FILTRE
-    ======================================== */
 
-    .filter-item {
+    .filtre_item{
         width: 77%;
         height: 70px;
         margin: 10px 0;
@@ -307,19 +291,13 @@ main{
     }
 
 
-    /* Le filtre actuellement ouvert passe devant les autres */
-
-    .filter-item.open {
+    .filtre_item.open {
         height: 100px;
         margin-bottom: 82px;
     }
 
 
-    /* ========================================
-    BOUTON
-    ======================================== */
-
-    .mobile-filter-btn {
+    .mobile_filtreBtn {
         width: 100%;
         height: 70px;
 
@@ -340,11 +318,7 @@ main{
     }
 
 
-    /* ========================================
-    TITRE
-    ======================================== */
-
-    .filter-title {
+    .filtre_titre {
         font-size: 16px;
         font-weight: 700;
         color: black;
@@ -352,11 +326,7 @@ main{
     }
 
 
-    /* ========================================
-    SOUS-TITRE
-    ======================================== */
-
-    .filter-subtitle {
+    .filtre_SousTitre{
         font-size: 13px;
         text-align: right;
         margin-left: 15px;
@@ -367,11 +337,7 @@ main{
     }
 
 
-    /* ========================================
-    DROPDOWN
-    ======================================== */
-
-    .mobile-dropdown {
+    .mobile_dropdown {
         position: absolute;
         top: 55px;
         left: 0;
@@ -391,11 +357,7 @@ main{
     }
 
 
-    /* ========================================
-    DROPDOWN OUVERT
-    ======================================== */
-
-    .filter-item.open .mobile-dropdown {
+    .filtre_item.open .mobile_dropdown {
 
         opacity: 1;
         visibility: visible;
@@ -405,11 +367,7 @@ main{
     }
 
 
-    /* ========================================
-    TITRE DU DROPDOWN
-    ======================================== */
-
-    .dropdown-title {
+    .dropdown_titre {
         margin: 0 0 12px;
         font-size: 13px;
         color: #97D643;
@@ -419,11 +377,7 @@ main{
     }
 
 
-    /* ========================================
-    ZONE SCROLLABLE
-    ======================================== */
-
-    .dropdown-scroll {
+    .dropdown_scroll {
         max-height: 86px;
         overflow-y: auto;
         overflow-x: hidden;
@@ -434,11 +388,7 @@ main{
     }
 
 
-    /* ========================================
-    OPTIONS
-    ======================================== */
-
-    .option {
+    .choix {
         width: 87%;
         min-height: 44px;
         display: flex;
@@ -458,16 +408,12 @@ main{
         border-radius: 26px;
     }
 
-    .option:has(input:checked) {
+    .choix:has(input:checked) {
         background-color: #97D643;
     }
 
 
-    /* ========================================
-    RADIO
-    ======================================== */
-
-    .option input {
+    .choix input {
 
         margin: 0;
 
@@ -477,24 +423,19 @@ main{
 
     }
 
-
-    /* ========================================
-    SCROLLBAR
-    ======================================== */
-
-    .dropdown-scroll::-webkit-scrollbar {
+    .dropdown_scroll::-webkit-scrollbar {
 
         width: 4px;
 
     }
 
-    .dropdown-scroll::-webkit-scrollbar-track {
+    .dropdown_scroll::-webkit-scrollbar-track {
 
         background: transparent;
 
     }
 
-    .dropdown-scroll::-webkit-scrollbar-thumb {
+    .dropdown_scroll::-webkit-scrollbar-thumb {
 
         background: #ccc;
 
@@ -502,10 +443,7 @@ main{
 
     }
 
-
-    /* Firefox */
-
-    .dropdown-scroll {
+    .dropdown_scroll {
 
         scrollbar-width: thin;
 
@@ -513,7 +451,7 @@ main{
 
     }
 
-    .option input{
+    .choix input{
         display: none;
     }
 
@@ -776,12 +714,14 @@ footer p{
 video{
     width: 100%;
     height: auto;
+    cursor: pointer;
 }
+
 
 
 /*************************** Résumé du chemin*/
 
-.resume-chemin {
+.resume_chemin {
     position: absolute;
     top: auto;
     right: 10px;
@@ -800,38 +740,37 @@ video{
     box-sizing: border-box;
 }
 
-.resume-chemin.show {
+.resume_chemin.show {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
 }
 
-.resume-chemin-header {
+.resume_cheminTop {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 25px;
 }
 
-.resume-chemin-header h2 {
+.resume_cheminTop h2 {
     margin: 0;
     font-family: "Manrope", sans-serif;
-    font-size: 20px;
     font-weight: 600;
     color: black;
     text-decoration: underline;
-    text-underline-offset: 8px;
+    text-underline-offset: 9px;
 }
 
-.resume-chemin-header button {
+.resume_cheminTop button {
     border: none;
     background: none;
-    font-size: 26px;
+    font-size: 28px;
     cursor: pointer;
-    padding: 0;
+
 }
 
-.resume-etape {
+.resume_etape {
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -840,7 +779,7 @@ video{
     width: 100%;
 }
 
-.resume-numero {
+.resume_numero {
     width: 28px;
     height: 28px;
     min-width: 28px;
@@ -855,7 +794,7 @@ video{
     border: 1px solid #FF5B5B;
 }
 
-.resume-type {
+.resume_type {
     display: block;
     font-size: 12px;
     opacity: 0.5;
@@ -900,9 +839,64 @@ video{
 }
 
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
+
+
+/*************************** POP-UP ERREUR*/
+
+.erreur_popup {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 9999;
+}
+
+.erreur_popup.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.erreur_popup_content {
+    position: relative;
+    width: min(400px, 85%);
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    text-align: center;
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.erreur_popup.active .erreur_popup_content {
+    transform: translateY(0) scale(1);
+}
+
+.erreur_popup_content p {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #FF5B5B;
+}
+
+.erreur_popup_close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/**************************** Responsive*/
 
 @media(min-width: 390px){
     .container_blocTxt {
@@ -932,7 +926,7 @@ video{
         top: 5%;
     }
 
-    .filter-panel{
+    .filter_tableau{
         gap: 18px;
     }
 }
@@ -990,7 +984,7 @@ video{
         width: 70px;
     }
 
-    .close-btn{
+    .close_btn{
         top: 21px;
         right: 24px;
     }
@@ -1068,20 +1062,20 @@ video{
         width: 90px;
     }
 
-    .filter-item{
+    .filtre_item{
         width: 46%;
     }
 
-    .filter-panel {
+    .filter_tableau {
         gap: 43px;
     }
 
-    .filter-actions {
+    .filtre_MobileBtn {
         width: 56%;
         margin-top: 42px;
     }
 
-    .close-btn {
+    .close_btn {
         top: 44px;
         right: 52px;
         width: 55px;
@@ -1183,11 +1177,11 @@ video{
         width: 125px;
     }
 
-    .filter-item {  
+    .filtre_item {  
         width: 34%;
     }
 
-    .filter-actions {
+    .filtre_MobileBtn{
         width: 43%;
         margin-top: 73px;
     }
@@ -1276,7 +1270,7 @@ video{
         bottom: 8%;
     }
 
-    #filterPanel{
+    #filterTableau{
         display: none;
     }
 
@@ -1299,11 +1293,11 @@ video{
         left: 17%;
     }
 
-    .mobile-search {
+    .mobile_search {
         display: none;
     }
 
-    .search-container {
+    .container_search {
         position: absolute;
         top: 35px;
         left: 50%;
@@ -1328,7 +1322,7 @@ video{
         width: 11%;
     }
 
-    .search-bar {
+    .search_bar {
         height: 100%;
 
         flex: 1;
@@ -1347,7 +1341,7 @@ video{
     }
 
 
-    .filter-container {
+    .container_filtre {
         position: relative;
 
         height: 100%;
@@ -1358,7 +1352,7 @@ video{
     }
 
 
-    .filter-button {
+    .filtre_button{
         width: 100%;
         height: 67px;
 
@@ -1381,9 +1375,6 @@ video{
          transition: background-color 0.2s ease, border-radius 0.2s ease;
     }
 
-    // .filter-button:hover{
-    //     border-radius: 0px 40px 40px 0px;
-    // }
 
     .restaurant_button{
         border-radius: 0px 40px 40px 0px;
@@ -1391,34 +1382,25 @@ video{
     }
 
 
-    /* Premier filtre */
-
-    .filter-container:first-child .filter-button {
+    .container_filtre:first-child .filtre_button {
         border-radius: 40px 0 0 40px;
     }
 
 
-    /* Hover */
-
-    .filter-button:hover {
+    .filtre_button:hover {
         background: #fafafa;
     }
 
-    .filter-title {
+    .filtre_titre {
         color: black;
 
         line-height: 18px;
         font-family: "Manrope", sans-serif;
-    font-weight: 700;
-    font-size: 16px ;
+        font-weight: 700;
+        font-size: 16px ;
     }
 
-
-    /* ==========================================
-    SOUS-TITRE DU FILTRE
-    ========================================== */
-
-    .filter-subtitle {
+    .filtre_SousTitre{
         margin-top: 5px;
         color: #c8c8c8;
         font-family: "Manrope", sans-serif;
@@ -1431,11 +1413,7 @@ video{
     }
 
 
-    /* ==========================================
-    CONTAINER DU BOUTON RECHERCHE
-    ========================================== */
-
-    .search-button-container {
+    .container_SearchButton {
         width: 203px;
 
         height: 100%;
@@ -1444,11 +1422,7 @@ video{
     }
 
 
-    /* ==========================================
-    BOUTON RECHERCHE
-    ========================================== */
-
-    .search-button {
+    .search_button {
         width: 100%;
         height: 67px;
         border: none;
@@ -1465,14 +1439,10 @@ video{
         transition: all 1s;
     }
 
-    .search-button:hover{
+    .search_button:hover{
         background: #ec5151;
     }
 
-
-    /* ==========================================
-    DROPDOWN
-    ========================================== */
 
     .dropdown {
         position: absolute;
@@ -1497,16 +1467,10 @@ video{
     }
 
 
-    /* Dropdown ouvert */
-
     .dropdown.show {
         display: block;
     }
 
-
-    /* ==========================================
-    TRIANGLE DU DROPDOWN
-    ========================================== */
 
     .dropdown::before {
         content: "";
@@ -1525,11 +1489,7 @@ video{
     }
 
 
-    /* ==========================================
-    TITRE DU DROPDOWN
-    ========================================== */
-
-    .dropdown-title {
+    .dropdown_titre {
         position: relative;
 
         margin: 0 14px 7px;
@@ -1546,10 +1506,6 @@ video{
     }
 
 
-    /* ==========================================
-    OPTION
-    ========================================== */
-
     form span{
         font-family: "Manrope", sans-serif;
 
@@ -1558,7 +1514,7 @@ video{
         font-weight: 400;
     }
 
-    .option {
+    .choix {
         width: 89%;
         min-height: 58px;
         display: flex;
@@ -1573,9 +1529,7 @@ video{
     }
 
 
-    /* Hover option */
-
-    .option:hover {
+    .choix:hover {
         background: #E8E5E5;
     }
 
@@ -1585,18 +1539,14 @@ video{
     }
 
 
-    /* ==========================================
-    RADIO
-    ========================================== */
-
-    .option input {
+    .choix input {
         margin-right: 12px;
 
         accent-color: #9acb58;
         display: none;
     }
 
-    .resume-chemin {
+    .resume_chemin {
         position: absolute;
         top: 50%;
         right: 30px;
@@ -1615,34 +1565,37 @@ video{
         box-sizing: border-box;
     }
 
-    .resume-chemin.show {
+    .resume_chemin.show {
         transform: translateY(-50%) translateX(0);
         opacity: 1;
         pointer-events: auto;
     }
 
-    .resume-chemin-header {
+    .resume_cheminTop {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 25px;
     }
 
-    .resume-chemin-header h2 {
+    .resume_cheminTop h2 {
         margin: 0;
         font-family: "Manrope", sans-serif;
         font-weight: 600;
         color: black;
+        text-decoration: underline;
+        text-underline-offset: 9px;
     }
 
-    .resume-chemin-header button {
+    .resume_cheminTop button {
         border: none;
         background: none;
         font-size: 28px;
         cursor: pointer;
+
     }
 
-    .resume-etape {
+    .resume_etape {
         display: flex;
         align-items: start;
         gap: 15px;
@@ -1651,7 +1604,7 @@ video{
         width: auto;
     }
 
-    .resume-numero {
+    .resume_numero {
         width: 32px;
         height: 32px;
         min-width: 32px;
@@ -1665,7 +1618,7 @@ video{
         border: 1px solid #FF5B5B;
     }
 
-    .resume-type {
+    .resume_type {
         font-size: 12px;
         opacity: 0.5;
         font-family: "Manrope", sans-serif;
