@@ -646,7 +646,7 @@ position: relative;
 /************************ Footer*/
 
 footer{
-    position: absolute;
+    position: relative;
     width: 100%;
     height: 61px;
     display: flex;
@@ -664,6 +664,11 @@ footer p{
     color: #FF5B5B;
 }
 
+.btnCredits{
+    position: absolute;
+    margin-bottom: 38px;
+        right: 5%;
+}
 
 
 /******************************** POP-UP*/
@@ -895,6 +900,95 @@ video{
     cursor: pointer;
 }
 
+/****************************** Crédits*/
+.svg_credits {
+    width: 29%;
+    position: relative;
+}
+
+
+.page_Credits {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container_figma{
+    height: 30%;
+    width: 100%;
+    margin-left: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    gap: 30px;
+}
+
+.container_ia {
+    height: 46%;
+    width: 107%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 30px;
+    margin-left: 30px;
+}
+
+.container_VsCode{
+    height: 30%;
+    width: 100%;
+    margin-left: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    gap: 30px;
+}
+
+.figma_svg {
+    width: 7%;
+}
+
+.ia_svg {
+    width: 16%;
+    margin-right: 30px;
+}
+
+.VsCode_svg {
+    width: 18%;
+}
+
+.page_Credits p{
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    width: 435px;
+    line-height: 1.5;
+}
+
+.container_ia h2{
+    margin-right: 30px;
+}
+
+.page_Credits h2{
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 27px;
+}
+
+.acceui_credit{
+    position: fixed;
+    margin-bottom: 0%;
+}
+
+.container_infoCredits {
+    height: 85%;
+    width: 100%;
+    position: relative;
+}
 
 /**************************** Responsive*/
 
@@ -1082,6 +1176,8 @@ video{
         height: 55px;
         font-size: 37px;
     }
+
+    
 }
 
 @media(min-width: 820px){
@@ -1189,6 +1285,19 @@ video{
     a{
         margin-bottom: 9px;
     }
+
+    .container_figma {
+        margin-left: 62px;
+    }
+
+    .container_ia {
+        margin-left: 62px;
+    }
+
+    .container_VsCode {
+        margin-left: 62px;
+    }
+
 }
 
 @media(min-width: 1200px){
@@ -1645,6 +1754,18 @@ video{
         border-radius: 12px;
         display: block;
         margin: 8px 0;
+    }
+
+    .container_figma {
+        margin-left: 92px;
+    }
+
+    .container_ia {
+        margin-left: 92px;
+    }
+
+    .container_VsCode {
+        margin-left: 92px;
     }
 
 }
